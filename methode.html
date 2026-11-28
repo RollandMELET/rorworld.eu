@@ -1,0 +1,250 @@
+<!doctype html><html lang="fr" data-lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230A0E14%27/%3E%3Crect x=%273%27 y=%2711%27 width=%2710%27 height=%272%27 fill=%27%2339FF14%27/%3E%3C/svg%3E">
+<title>Méthode IA, Rolland Mélet, RoRworld</title>
+<meta name="description" content="Une méthode de travail avec des agents IA : règle, agent, source, décision humaine.">
+<link rel="alternate" hreflang="fr" href="methode.html?lang=fr"><link rel="alternate" hreflang="en" href="methode.html?lang=en">
+<script>
+(function(){
+ var d=document.documentElement,q=null;
+ try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+ var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+ var l=(q==='fr'||q==='en')?q:(/^fr\b/i.test(nav)?'fr':'en');
+ d.dataset.lang=l;d.lang=l;d.dataset.choix=q?'1':'';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0A0E14;--night-2:#121821;--on-night:#E8ECF1;--on-night-soft:#8E99A8;--line-night:#26303C;
+--paper:#F4F6F8;--ink:#16202B;--ink-soft:#55636F;--rule:#D3D9DE;--green:#92D050;--green-ink:#3F6E1A;--neon:#39FF14;--flag:#A8492A;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;--serif:Literata,Charter,Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+html{scroll-padding-top:16px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root[data-lang="fr"] [lang="en"],:root[data-lang="en"] [lang="fr"]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+.mock{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#2A3442;color:var(--on-night);padding:7px 16px;text-align:center}
+.top{background:var(--night);color:var(--on-night);border-bottom:1px solid #1C2430}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.name{font:500 15px var(--mono);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.cur{color:var(--neon)}
+@media(prefers-reduced-motion:no-preference){.cur{animation:blink 1s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+nav{display:flex;gap:20px;margin-left:auto;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--on-night-soft);padding:4px 0}
+nav a:hover{color:var(--green)}
+nav a[aria-current]{color:var(--on-night);border-bottom:1px solid var(--green)}
+.langs{display:flex;border:1px solid #2A3442;border-radius:2px;font:500 12.5px var(--mono)}
+.langs button{all:unset;cursor:pointer;padding:6px 11px;color:var(--on-night-soft)}
+.langs button[aria-pressed="true"]{background:var(--green);color:var(--night)}
+.langs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:767px){nav{order:3;width:100%;margin-left:0;gap:16px;font-size:11.5px}.langs{margin-left:auto}}
+.label{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 16px}
+.label .n{margin-right:12px;opacity:.7}
+h1{font:600 clamp(34px,5.6vw,62px)/1.05 var(--sans);letter-spacing:-.025em;margin:0 0 32px;max-width:15em;text-wrap:balance}
+h2{font:600 clamp(26px,3.4vw,38px)/1.12 var(--sans);letter-spacing:-.015em;margin:0 0 20px;max-width:20em;text-wrap:balance}
+h3{font:600 19px/1.3 var(--sans);margin:0 0 6px}
+.intro{font:400 clamp(17px,1.6vw,19px)/1.65 var(--serif);color:var(--ink-soft);max-width:32em;margin:0 0 18px}
+p{margin:0 0 14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 15px/1.3 var(--sans);padding:13px 20px;border-radius:2px;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:46px}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+section.s{padding:112px 0}
+@media(max-width:767px){section.s{padding:72px 0}}
+.src{font:400 13px/1.5 var(--sans);color:var(--ink-soft);margin-top:24px}
+/* revue : marques visibles seulement dans la version de relecture */
+.rev{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flag);border:1px dashed var(--flag);padding:3px 8px;margin:0 0 18px}
+.night .rev{color:#D9774F;border-color:#D9774F}
+.flash .rev{color:var(--night);border-color:var(--night)}
+.todo{font:500 12px/1.55 var(--mono);letter-spacing:.04em;color:var(--ink-soft);border:1px dashed var(--rule);padding:14px 16px;max-width:40em;margin:24px 0 0}
+.flash .todo{color:var(--night);border-color:rgba(10,14,20,.45)}
+
+/* fond vert fluo : texte et boutons en bleu nuit, jamais en blanc */
+.flash{background:var(--neon);color:var(--night)}
+.flash .label{color:var(--night)}
+.flash .intro{color:var(--night)}
+.mantra{border-left:3px solid var(--night);padding:6px 0 6px 22px;margin:0 0 44px;max-width:38em;font:400 clamp(17px,1.75vw,21px)/1.55 var(--serif)}
+.sca{background:var(--night);color:var(--neon);font:700 .9em var(--sans);letter-spacing:.02em;padding:.04em .32em;white-space:nowrap}
+.mantra .who{display:block;margin-top:10px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.flash .btn.main{background:var(--night);color:var(--neon)}
+.flash .btn.main:hover{background:#000;color:#fff}
+.flash .btn.alt{border-color:var(--night);color:var(--night)}
+.flash .btn.alt:hover{background:var(--night);color:var(--neon)}
+.open{padding:96px 0 104px}
+@media(max-width:767px){.open{padding:56px 0 64px}}
+.when{font:500 14px var(--mono);letter-spacing:.04em;margin:0 0 6px}
+.auto{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 28px;opacity:.8}
+
+/* fond bleu nuit : aucun dessin */
+.night{background:var(--night);color:var(--on-night)}
+.night .label{color:var(--green)}
+.night .intro{color:var(--on-night-soft)}
+.night .btn.main{background:var(--neon);color:var(--night)}
+.night .btn.main:hover{background:#fff}
+.night .btn.alt{border-color:#3A4656;color:var(--on-night)}
+ol.ways{list-style:none;margin:48px 0 0;padding:0;display:grid;border-top:1px solid var(--line-night)}
+@media(min-width:900px){ol.ways{grid-template-columns:repeat(3,1fr);gap:48px;border-top:0}}
+ol.ways li{padding:26px 0;border-bottom:1px solid var(--line-night)}
+@media(min-width:900px){ol.ways li{border-top:1px solid var(--line-night);border-bottom:0;padding-top:28px}}
+ol.ways .k{display:block;font:500 12.5px var(--mono);letter-spacing:.1em;color:var(--green);margin-bottom:14px}
+ol.ways span.d{color:var(--on-night-soft);font-size:16px;line-height:1.55;display:block}
+.more{display:inline-flex;gap:8px;margin-top:8px;font:600 16px var(--sans);color:var(--green);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.more:hover{color:var(--neon)}
+.paper .more{color:var(--green-ink)}
+.method-band{display:grid;gap:32px}
+@media(min-width:900px){.method-band{grid-template-columns:1.1fr 1fr;gap:72px;align-items:end}}
+.method-band .intro{margin:0 0 20px}
+
+/* fond clair */
+.paper{background:var(--paper)}
+.paper .btn.main{background:var(--night);color:var(--neon)}
+.paper .btn.main:hover{background:#000;color:#fff}
+.paper .btn.alt{border-color:var(--ink);color:var(--ink)}
+.paper .btn.alt:hover{background:var(--ink);color:#fff}
+section.paper+section.paper{border-top:1px solid var(--rule)}
+
+/* calendrier par famille */
+.cal{display:grid;gap:40px;margin-top:8px}
+@media(min-width:900px){.cal{grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}}
+.cal .txt p{font:400 17px/1.65 var(--serif);max-width:32em}
+ol.years{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+ol.years li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+ol.years .y{font:500 15px var(--mono);letter-spacing:.04em}
+ol.years .f{font:600 18px/1.4 var(--sans)}
+ol.years .f small{display:block;font:400 14px var(--sans);color:var(--ink-soft);margin-top:2px}
+ol.years li:last-child{border-bottom:1px solid var(--ink)}
+
+/* méthode */
+.steps{list-style:none;margin:72px 0 0;padding:0;display:grid}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{padding:24px 28px 24px 0;border-top:1px solid var(--ink)}
+.steps li:last-child{border-top:3px solid var(--green-ink)}
+@media(max-width:767px){.steps li{padding:20px 0}}
+.steps .k{font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);display:block;margin-bottom:8px}
+.steps b{font:600 18px/1.3 var(--sans);display:block;margin-bottom:6px}
+.steps span.d{font-size:15.5px;color:var(--ink-soft);line-height:1.5}
+.partners{font:400 clamp(19px,2.1vw,24px)/1.5 var(--serif);max-width:30em;margin:0 0 36px}
+.case{display:grid;gap:20px;border:1px solid var(--ink);padding:28px 24px;margin-top:56px}
+@media(min-width:768px){.case{grid-template-columns:auto 1fr;align-items:center;gap:48px;padding:40px 48px}}
+.big{font:600 clamp(40px,6vw,64px)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.cas-txt p{margin:0}.cas-txt .cle{margin-top:12px;font-weight:600}
+.big small{font-size:.4em;letter-spacing:0;color:var(--ink-soft);font-weight:400;margin:0 .3em}
+
+/* veille */
+ol.charte{list-style:none;margin:32px 0 0;padding:0;counter-reset:r;display:grid;border-top:1px solid var(--ink)}
+@media(min-width:900px){ol.charte{grid-template-columns:1fr 1fr;column-gap:56px}}
+ol.charte li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.55}
+ol.charte li::before{content:counter(r,decimal-leading-zero);font:500 13px var(--mono);color:var(--green-ink);padding-top:3px}
+.what{display:grid;gap:24px;margin-top:8px}
+@media(min-width:900px){.what{grid-template-columns:repeat(3,1fr);gap:48px}}
+.what div{border-top:1px solid var(--ink);padding-top:18px}
+.what p{color:var(--ink-soft);font-size:16px}
+form.sub{display:flex;gap:10px;flex-wrap:wrap;max-width:36em;margin:0 0 14px}
+form.sub input{flex:1 1 240px;font:400 16px var(--sans);padding:12px 14px;min-height:46px;border:1px solid var(--night);border-radius:2px;background:#fff;color:var(--ink)}
+form.sub input:focus-visible{outline:2px solid var(--night);outline-offset:2px}
+form.sub button{font:600 15px var(--sans);border:0}
+.legal{font-size:13.5px;max-width:40em}
+
+footer{background:var(--night);color:var(--on-night-soft);padding:72px 0 56px;font-size:13px;line-height:1.7}
+footer .logo{width:190px;height:auto;display:block;margin-bottom:24px}
+footer .c{font:500 15px var(--mono);color:var(--on-night);margin:0 0 28px}
+footer .c a{color:var(--green);text-decoration:none;border-bottom:1px solid currentColor}
+figure{margin:0}
+figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
+
+.duo{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.duo{grid-template-columns:1fr 1.05fr;gap:64px}}
+.cahier img{display:block;width:100%;height:auto;transform:rotate(-1.6deg);
+ filter:drop-shadow(0 2px 2px rgba(10,14,20,.14)) drop-shadow(0 18px 26px rgba(10,14,20,.16))}
+.cahier.r img{transform:rotate(1.2deg)}
+.cahier figcaption{margin-top:18px}
+.vignette{float:right;width:96px;margin:-4px 0 12px 16px}
+.vignette img{display:block;width:100%;height:auto}
+@media(min-width:900px){.vignette{width:150px;margin:-8px 6% 16px 40px}}
+.tete{position:relative}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="name" href="index.html" data-int="index.html">Rolland Mélet<span class="cur">_</span></a>
+<nav aria-label="Navigation"><a href="index.html" data-int="index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a><a href="methode.html" data-int="methode.html" aria-current=page><span lang="fr">Méthode IA</span><span lang="en">AI method</span></a><a href="veille.html" data-int="veille.html"><span lang="fr">Veille</span><span lang="en">Watch</span></a><a href="#contact">Contact</a></nav>
+<div class="langs" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main>
+<section class="s paper"><div class="wrap duo">
+<div class="txt">
+<p class="label"><span lang="fr">Méthode IA</span><span lang="en">AI method</span></p>
+<h1><span lang="fr">Une méthode : des agents IA, des sources, une décision humaine</span><span lang="en">One method: AI agents, sources, a human decision</span></h1>
+<p class="intro"><span lang="fr">Je travaille chaque jour avec des agents IA. Ils lisent, trient et rédigent ; je décide. La veille DPP CPR est produite ainsi, et elle le dit.</span><span lang="en">I work with AI agents every day. They read, sort and draft. I decide. The CPR DPP watch is produced this way, and it says so.</span></p>
+</div>
+<figure class="cahier r dessin"><img src="assets/ia-detoure.png" width="1073" height="795" alt="La mascotte verte surveille une chaîne d'agents ; une loupe vérifie le texte officiel ; une main humaine valide à la fin." data-alt-en="The green mascot watches a chain of agents; a magnifying glass checks the official text; a human hand approves at the end."><figcaption><span lang="fr">Des agents, une vérification, une décision humaine</span><span lang="en">Agents, a check, a human decision</span></figcaption></figure>
+</div>
+<div class="wrap">
+<ol class="steps">
+<li><span class="k">1 · <span lang="fr">Règle</span><span lang="en">Rule</span></span><b><span lang="fr">Cadrer chaque agent</span><span lang="en">Frame each agent</span></b><span class="d"><span lang="fr">Ce qu'il peut faire, et ce qu'il ne doit pas faire.</span><span lang="en">What it may do, and what it must not.</span></span></li>
+<li><span class="k">2 · Agent</span><b><span lang="fr">Rédiger, relire, comparer</span><span lang="en">Draft, review, compare</span></b><span class="d"><span lang="fr">Une tâche précise par agent, passée au suivant.</span><span lang="en">One precise task per agent, handed to the next.</span></span></li>
+<li><span class="k">3 · Source</span><b><span lang="fr">Vérifier à la source</span><span lang="en">Check the source</span></b><span class="d"><span lang="fr">Chaque citation contrôlée sur le texte officiel.</span><span lang="en">Every quotation checked against the official text.</span></span></li>
+<li><span class="k">4 · <span lang="fr">Décision</span><span lang="en">Decision</span></span><b><span lang="fr">Une personne tranche</span><span lang="en">One person decides</span></b><span class="d"><span lang="fr">L'IA propose, l'humain valide.</span><span lang="en">AI proposes, a person approves.</span></span></li>
+</ol>
+<div class="case" id="cas-120-45">
+<div class="big">120<small>→</small>45</div>
+<div class="cas-txt">
+<p><span lang="fr">Une proposition européenne ramenée de 120 à 45 pages illustrées, en une journée. Les agents IA ont préparé chaque coupe. Le pilote du projet a décidé du contenu final.</span><span lang="en">A European proposal cut from 120 to 45 illustrated pages, in one day. AI agents prepared each cut. The project lead decided the final content.</span></p>
+<p class="cle"><span lang="fr">L'IA assiste, elle ne remplace pas.</span><span lang="en">AI assists, it does not replace.</span></p>
+</div>
+</div>
+</div></section>
+
+<section class="s night"><div class="wrap">
+<p class="label"><span lang="fr">Dossiers à plusieurs partenaires</span><span lang="en">Files with several partners</span></p>
+<p class="partners"><span lang="fr">Cette méthode sert aussi aux dossiers à plusieurs partenaires : appels d'offres, projets européens. Je la transmets à vos équipes. Vous gardez la plume et les décisions.</span><span lang="en">This method also serves files with several partners: calls for tenders, European projects. I transfer it to your teams. You keep the writing and the decisions.</span></p>
+<div class="btns"><span lang="fr"><a class="btn main" href="mailto:rolland.melet@rorworld.eu?subject=Demande%20d%E2%80%99appel">Demander un appel</a></span><span lang="en"><a class="btn main" href="mailto:rolland.melet@rorworld.eu?subject=Call%20request">Request a call</a></span></div>
+</div></section>
+
+<section class="s paper"><div class="wrap">
+<p class="label"><span lang="fr">Exemple vivant</span><span lang="en">Live example</span></p>
+<h2><span lang="fr">La veille DPP CPR est produite avec cette méthode</span><span lang="en">The CPR DPP watch is produced with this method</span></h2>
+<div class="btns" style="margin-top:28px"><a class="more" href="veille.html" data-int="veille.html"><span lang="fr">Voir la veille</span><span lang="en">See the watch</span> <span aria-hidden="true">→</span></a></div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<img class="logo" src="assets/logo-sombre.svg" alt="[ЯoR]world_" width="190" height="55">
+<p class="c">Contact : <a href="mailto:rolland.melet@rorworld.eu">rolland.melet@rorworld.eu</a></p>
+RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 79 801138025<br>
+<span lang="fr">Siège : 201 chemin de Cambeferris, 83780 Flayosc · Directeur de la publication : Rolland Mélet<br>Hébergement : GitHub Pages, GitHub Inc. · Aucun cookie, aucune mesure d'audience</span><span lang="en">Registered office: 201 chemin de Cambeferris, 83780 Flayosc, France · Publisher: Rolland Mélet<br>Hosting: GitHub Pages, GitHub Inc. · No cookies, no analytics</span>
+
+</div></footer>
+<script>
+(function(){
+ var d=document.documentElement;
+ var titres={"fr": "Méthode IA, Rolland Mélet, RoRworld", "en": "AI method, Rolland Mélet, RoRworld"};
+ function lier(l){
+  document.querySelectorAll('a[data-int]').forEach(function(a){
+   var u=a.getAttribute('data-int');var h=u.indexOf('#');
+   a.href=d.dataset.choix?(h<0?u+'?lang='+l:u.slice(0,h)+'?lang='+l+u.slice(h)):u;});
+ }
+ function poser(l){
+  d.dataset.lang=l;d.lang=l;document.title=titres[l];
+  document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
+  lier(l);
+  document.querySelectorAll('img[data-alt-en]').forEach(function(i){
+   if(!i.dataset.altFr)i.dataset.altFr=i.alt;i.alt=l==='en'?i.dataset.altEn:i.dataset.altFr;});
+ }
+ document.querySelectorAll('.langs button').forEach(function(b){
+  b.addEventListener('click',function(){
+   d.dataset.choix='1';poser(b.dataset.set);
+   try{var u=new URL(location.href);u.searchParams.set('lang',b.dataset.set);history.replaceState(null,'',u)}catch(e){}
+  });
+ });
+ var f=document.getElementById('inscription');
+ if(f){f.addEventListener('submit',function(e){
+  e.preventDefault();var m=f.querySelector('input').value.trim();if(!m)return;
+  var fr=d.dataset.lang==='fr';
+  location.href='mailto:rolland.melet@rorworld.eu?subject='+encodeURIComponent(fr?'Inscription à la veille DPP CPR':'CPR DPP watch subscription')
+   +'&body='+encodeURIComponent((fr?'Merci de m’inscrire à la veille DPP CPR : ':'Please add me to the CPR DPP watch: ')+m);
+ });}
+ poser(d.dataset.lang);
+})();
+</script>
+</body></html>
