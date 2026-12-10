@@ -147,6 +147,13 @@ form.sub{display:flex;gap:10px;flex-wrap:wrap;max-width:36em;margin:0 0 14px}
 form.sub input{flex:1 1 240px;font:400 16px var(--sans);padding:12px 14px;min-height:46px;border:1px solid var(--night);border-radius:2px;background:#fff;color:var(--ink)}
 form.sub input:focus-visible{outline:2px solid var(--night);outline-offset:2px}
 form.sub button{font:600 15px var(--sans);border:0}
+form.sub .pot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form.sub #mail{flex-basis:100%}
+.sub-msg{font:600 15px/1.5 var(--sans);background:var(--night);color:#fff;padding:12px 16px;max-width:36em;margin:0 0 14px}
+.sub-msg.err{background:#fff;color:var(--night);border:1px solid var(--night)}
+.sub-msg a{color:inherit}
+.rgpd{font:400 12px/1.5 var(--sans);max-width:42em;margin:0;opacity:.85}
+.rgpd a{color:inherit}
 .legal{font-size:13.5px;max-width:40em}
 
 footer{background:var(--night);color:var(--on-night-soft);padding:72px 0 56px;font-size:13px;line-height:1.7}
@@ -198,11 +205,20 @@ figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
 <h2><span lang="fr">Recevez la veille DPP CPR</span><span lang="en">Receive the CPR DPP watch</span></h2>
 <p class="when"><span lang="fr">Première parution le lundi 14 décembre 2026.</span><span lang="en">First issue on Monday 14 December 2026.</span></p>
 <p class="auto"><span lang="fr">Publiée automatiquement par les agents de RoRworld.</span><span lang="en">Published automatically by RoRworld's agents.</span></p>
-<form class="sub" id="inscription">
+<form class="sub" id="inscription" method="POST" action="https://b4b22d18.sibforms.com/serve/MUIFABsw4u9RWWRUmXiiPKjvBqXBT9sOS5xuETvyUUT-THhMZoWbu5kvLwb_4gXKMSvMUlL1dJR5XKWLUQ0tb7geEpS49MNcOsvmLFVmfxR_3xpJdL-0rSC1GFl-IxlzQ_0xjI3-cPg-tRw8aFLmtg_9upWJTAamcFDXqGm-k3MQrsjFC9U1-P-FANlyF3Yt1MiAeC9f9i5tqjJJkg==" novalidate>
 <label class="sr" for="mail" style="position:absolute;left:-9999px"><span lang="fr">Adresse mail</span><span lang="en">Email address</span></label>
-<input id="mail" type="email" required autocomplete="email" placeholder="nom@organisation.eu">
+<input id="mail" name="EMAIL" type="email" required autocomplete="email" placeholder="nom@organisation.eu">
+<label class="sr" for="prenom" style="position:absolute;left:-9999px"><span lang="fr">Prénom (facultatif)</span><span lang="en">First name (optional)</span></label>
+<input id="prenom" name="PRENOM" type="text" maxlength="200" autocomplete="given-name" data-ph-fr="Prénom (facultatif)" data-ph-en="First name (optional)" placeholder="Prénom (facultatif)">
+<label class="sr" for="entreprise" style="position:absolute;left:-9999px"><span lang="fr">Entreprise (facultatif)</span><span lang="en">Company (optional)</span></label>
+<input id="entreprise" name="COMPANY:name" type="text" maxlength="200" autocomplete="organization" data-ph-fr="Entreprise (facultatif)" data-ph-en="Company (optional)" placeholder="Entreprise (facultatif)">
+<input class="pot" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="locale" value="fr">
+<input type="hidden" name="html_type" value="simple">
 <button class="btn main" type="submit"><span lang="fr">Recevoir la veille DPP CPR</span><span lang="en">Receive the CPR DPP watch</span></button>
 </form>
+<p class="sub-msg" id="inscription-msg" role="status" aria-live="polite" hidden></p>
+<p class="rgpd"><span lang="fr">Vous recevrez un mail pour confirmer votre adresse. Un lien de désinscription figure dans chaque envoi. Nous travaillons avec Brevo pour collecter vos données et vous envoyer nos communications. Brevo agit sous notre responsabilité et selon nos instructions. Il peut aussi utiliser certaines de ces données pour la sécurité de sa plateforme (<a href="https://www.brevo.com/fr/legal/privacypolicy/" target="_blank" rel="nofollow noopener">politique de confidentialité de Brevo</a>).</span><span lang="en">You will receive an email to confirm your address. Each issue contains an unsubscribe link. We work with Brevo to collect your data and send you our communications. Brevo acts under our responsibility and on our instructions. It may also use some of this data for the security of its platform (<a href="https://www.brevo.com/en/legal/privacypolicy/" target="_blank" rel="nofollow noopener">Brevo privacy policy</a>).</span></p>
 
 </div></section>
 </main>
@@ -226,6 +242,7 @@ RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 
   d.dataset.lang=l;d.lang=l;document.title=titres[l];
   document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
   lier(l);
+  document.querySelectorAll('[data-ph-fr]').forEach(function(i){i.placeholder=l==='en'?i.dataset.phEn:i.dataset.phFr});
   document.querySelectorAll('img[data-alt-en]').forEach(function(i){
    if(!i.dataset.altFr)i.dataset.altFr=i.alt;i.alt=l==='en'?i.dataset.altEn:i.dataset.altFr;});
  }
@@ -236,12 +253,17 @@ RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 
   });
  });
  var f=document.getElementById('inscription');
- if(f){f.addEventListener('submit',function(e){
-  e.preventDefault();var m=f.querySelector('input').value.trim();if(!m)return;
-  var fr=d.dataset.lang==='fr';
-  location.href='mailto:rolland.melet@rorworld.eu?subject='+encodeURIComponent(fr?'Inscription à la veille DPP CPR':'CPR DPP watch subscription')
-   +'&body='+encodeURIComponent((fr?'Merci de m’inscrire à la veille DPP CPR : ':'Please add me to the CPR DPP watch: ')+m);
- });}
+ if(f){var msg=document.getElementById('inscription-msg');
+  function dire(t,err){msg.innerHTML=t;msg.className='sub-msg'+(err?' err':'');msg.hidden=false;}
+  f.addEventListener('submit',function(e){
+   e.preventDefault();var fr=d.dataset.lang!=='en';var m=f.querySelector('#mail');
+   if(!m.value.trim()||!m.checkValidity()){dire(fr?'Adresse mail à vérifier.':'Please check the email address.',true);m.focus();return;}
+   var b=f.querySelector('button');b.disabled=true;
+   fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
+    .then(function(){f.reset();f.hidden=true;dire(fr?'Merci. Un mail de confirmation vient de partir : cliquez sur son lien pour valider votre inscription.':'Thank you. A confirmation email is on its way: click its link to confirm your subscription.');})
+    .catch(function(){b.disabled=false;dire(fr?'L’inscription n’a pas abouti. Réessayez, ou écrivez à <a href="mailto:rolland.melet@rorworld.eu">rolland.melet@rorworld.eu</a>.':'The subscription failed. Please try again, or write to <a href="mailto:rolland.melet@rorworld.eu">rolland.melet@rorworld.eu</a>.',true);});
+  });
+ }
  poser(d.dataset.lang);
 })();
 </script>
