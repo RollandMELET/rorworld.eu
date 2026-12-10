@@ -137,8 +137,18 @@ ol.years li.hors .y{color:var(--flag)}
 .suite>summary:focus-visible{outline:2px solid var(--green-ink);outline-offset:4px}
 .suite .fermer,.suite[open] .ouvrir{display:none}
 .suite[open] .fermer{display:inline}
-.suite>.txt{margin-top:28px}
+.suite>.suite-cal{margin-top:28px}
 .suite .diapo{margin-top:40px}
+@media(min-width:900px){.suite .diapo{margin-top:0;border-top:0;padding-top:6px}}
+.diapo .zoom{cursor:zoom-in}
+@media(min-width:900px){.diapo .zoom{transition:box-shadow .2s ease}.diapo .zoom:hover{box-shadow:0 6px 24px rgba(0,0,0,.12)}}
+.pop{padding:0;border:0;background:#fff;max-width:min(96vw,1600px);max-height:94vh;overflow:visible;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.pop::backdrop{background:rgba(10,14,20,.78)}
+.pop img{display:block;width:100%;height:auto;max-height:94vh;object-fit:contain}
+.pop-x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:400 26px/40px var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pop-x:hover{background:#000}
+.pop-x:focus-visible{outline:2px solid var(--neon,#fff);outline-offset:3px}
+@media(max-width:600px){.pop-x{top:6px;right:6px}}
 @media(prefers-reduced-motion:no-preference){
  .suite{interpolate-size:allow-keywords}
  .suite::details-content{height:0;overflow:clip;opacity:0;transition:height .4s ease,opacity .3s ease,content-visibility .4s allow-discrete}
@@ -246,6 +256,7 @@ figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
 </div>
 <details class="suite">
 <summary><span class="ouvrir"><span lang="fr">Lire la suite et voir la diapositive</span><span lang="en">Read more and see the slide</span></span><span class="fermer"><span lang="fr">Réduire</span><span lang="en">Show less</span></span></summary>
+<div class="cal suite-cal">
 <div class="txt">
 <p><span lang="fr">Sur le terrain, le rythme est plus lent. Au 10 décembre 2026, seul le ciment a une demande de normalisation adoptée et publiée sous le nouveau règlement, depuis juillet 2025. Sa norme est attendue pour juin 2027. Pour les portes et fenêtres, la Commission a présenté la demande comme adoptée le 4 décembre 2026, mais aucun acte publié ne le confirme à ce jour. Pour les cheminées, le verre plat, les aciers pour béton, les isolants et le bois de charpente, nous n'avons trouvé aucun projet de demande publié.</span><span lang="en">In practice, progress is slower. On 10 December 2026, only cement has a standardisation request that is adopted and published under the new Regulation, since July 2025. Its standard is expected in June 2027. For doors and windows, the Commission presented the request as adopted on 4 December 2026, but no published act confirms this yet. For chimneys, flat glass, reinforcing steel, thermal insulation and structural timber, we found no published draft request.</span></p>
 <p><span lang="fr">Attention au béton préfabriqué et à l'acier de construction. Leurs normes récentes relèvent de l'ancien règlement de 2011 : elles n'ouvrent pas de DPP.</span><span lang="en">Take care with precast concrete and structural steel. Their recent standards come under the old 2011 Regulation: they do not open a DPP.</span></p>
@@ -255,7 +266,12 @@ figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
 </div>
 <figure class="diapo"><a href="assets/cpr-working-plan-2026-12-04.jpg" class="zoom"><img src="assets/cpr-working-plan-2026-12-04.jpg" width="1600" height="899" alt="Diapositive de la Commission européenne &quot;CPR Working Plan&quot; : les familles de produits de construction, colorées selon l'avancement des travaux de normalisation au 4 décembre 2026." data-alt-en="European Commission slide &quot;CPR Working Plan&quot;: the construction product families, coloured by the progress of standardisation work on 4 December 2026." loading="lazy" decoding="async"></a>
 <figcaption><span class="cap"><span lang="fr">Plan de travail CPR, Commission européenne (DG GROW), conférence du 4 décembre 2026. Orange : demande de normalisation adoptée. Bleu : travaux en cours. Vert : travaux pas encore commencés. Le béton préfabriqué (1) et les produits métalliques de structure (20) sont en orange au titre de l'ancien règlement de 2011.</span><span lang="en">CPR Working Plan, European Commission (DG GROW), conference of 4 December 2026. Orange: standardisation request adopted. Blue: work in progress. Green: work not yet started. Precast concrete (1) and structural metallic products (20) are orange under the old 2011 Regulation.</span></span><a class="agrandir" href="assets/cpr-working-plan-2026-12-04.jpg"><span lang="fr">Agrandir l'image</span><span lang="en">Enlarge the image</span></a></figcaption></figure>
+</div>
 </details>
+<dialog class="pop" id="pop-diapo" aria-label="CPR Working Plan">
+<button type="button" class="pop-x" aria-label="Fermer" data-label-en="Close">&times;</button>
+<img src="assets/cpr-working-plan-2026-12-04.jpg" width="1600" height="899" alt="" loading="lazy" decoding="async">
+</dialog>
 </div></section>
 
 <section class="s night" id="methode"><div class="wrap method-band">
@@ -315,6 +331,23 @@ RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 
    +'&body='+encodeURIComponent((fr?'Merci de m’inscrire à la veille DPP CPR : ':'Please add me to the CPR DPP watch: ')+m);
  });}
  poser(d.dataset.lang);
+})();
+</script>
+<script>
+(function(){
+ var pop=document.getElementById('pop-diapo');
+ if(!pop||typeof pop.showModal!=='function')return;
+ var x=pop.querySelector('.pop-x'),src=document.querySelector('.diapo img');
+ function ouvrir(e){
+  e.preventDefault();
+  var en=document.documentElement.dataset.lang==='en';
+  x.setAttribute('aria-label',en?'Close':'Fermer');
+  pop.querySelector('img').alt=en?src.dataset.altEn:src.alt;
+  pop.showModal();
+ }
+ document.querySelectorAll('.diapo .zoom,.diapo .agrandir').forEach(function(a){a.addEventListener('click',ouvrir);});
+ x.addEventListener('click',function(){pop.close();});
+ pop.addEventListener('click',function(e){if(e.target===pop)pop.close();});
 })();
 </script>
 </body></html>
