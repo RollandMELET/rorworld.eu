@@ -109,16 +109,16 @@ section.paper+section.paper{border-top:1px solid var(--rule)}
 /* calendrier par famille */
 .cal{display:grid;gap:40px;margin-top:8px}
 @media(min-width:900px){.cal{grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}}
-.cal .txt p{font:400 17px/1.65 var(--serif);max-width:32em}
+#calendrier .txt p{font:400 17px/1.65 var(--serif);max-width:32em}
 ol.years{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 ol.years li{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 ol.years .y{font:500 15px var(--mono);letter-spacing:.04em;white-space:nowrap}
 ol.years .f{font:600 18px/1.4 var(--sans)}
 ol.years .f small{display:block;font:400 14px var(--sans);color:var(--ink-soft);margin-top:2px}
 ol.years li:last-child{border-bottom:1px solid var(--ink)}
-.cal .txt p+p{margin-top:0}
-.cal .txt p.maj{font:italic 400 15px/1.5 var(--serif);color:var(--ink-soft);margin-top:28px}
-.cal .txt p.src{font:400 13px/1.5 var(--sans);color:var(--ink-soft);margin-top:8px}
+#calendrier .txt p+p{margin-top:0}
+#calendrier .txt p.maj{font:italic 400 15px/1.5 var(--serif);color:var(--ink-soft);margin-top:28px}
+#calendrier .txt p.src{font:400 13px/1.5 var(--sans);color:var(--ink-soft);margin-top:8px}
 ol.years li.hors .y{color:var(--flag)}
 .note-frise{font:italic 400 13.5px/1.5 var(--sans);color:var(--ink-soft);margin:14px 0 0}
 .diapo{margin-top:56px;border-top:1px solid var(--ink);padding-top:28px}
@@ -128,6 +128,22 @@ ol.years li.hors .y{color:var(--flag)}
 .diapo .cap{flex:1 1 32em;font:400 13.5px/1.55 var(--sans);letter-spacing:0;color:var(--ink-soft);max-width:60em}
 .diapo .agrandir{font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0}
 @media(min-width:900px){.diapo .agrandir{display:none}}
+.suite{margin-top:32px}
+.suite>summary{display:inline-block;list-style:none;cursor:pointer;font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);border-bottom:1px solid currentColor;padding:6px 0}
+.suite>summary::-webkit-details-marker{display:none}
+.suite>summary::after{content:"+";margin-left:10px}
+.suite[open]>summary::after{content:"\2212"}
+.suite>summary:hover{color:var(--ink)}
+.suite>summary:focus-visible{outline:2px solid var(--green-ink);outline-offset:4px}
+.suite .fermer,.suite[open] .ouvrir{display:none}
+.suite[open] .fermer{display:inline}
+.suite>.txt{margin-top:28px}
+.suite .diapo{margin-top:40px}
+@media(prefers-reduced-motion:no-preference){
+ .suite{interpolate-size:allow-keywords}
+ .suite::details-content{height:0;overflow:clip;opacity:0;transition:height .4s ease,opacity .3s ease,content-visibility .4s allow-discrete}
+ .suite[open]::details-content{height:auto;opacity:1}
+}
 
 /* méthode */
 .steps{list-style:none;margin:72px 0 0;padding:0;display:grid}
@@ -218,11 +234,6 @@ figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
 <div class="cal">
 <div class="txt">
 <p><span lang="fr">Le plan de travail de la Commission donne un calendrier indicatif par famille de produits. Il prévoit de décider fin 2027 que la nouvelle norme du ciment devient obligatoire, et en 2028 pour celle des cheminées (hors cheminées autoportantes). Pour les portes et fenêtres, le verre plat, les aciers pour béton, les isolants et le bois de charpente, il annonce 2029.</span><span lang="en">The Commission's working plan gives an indicative timetable for each product family. It plans to decide at the end of 2027 that the new cement standard becomes mandatory, and in 2028 for the chimney standard (free-standing chimneys excluded). For doors and windows, flat glass, reinforcing steel, thermal insulation and structural timber, it gives 2029.</span></p>
-<p><span lang="fr">Sur le terrain, le rythme est plus lent. Au 10 décembre 2026, seul le ciment a une demande de normalisation adoptée et publiée sous le nouveau règlement, depuis juillet 2025. Sa norme est attendue pour juin 2027. Pour les portes et fenêtres, la Commission a présenté la demande comme adoptée le 4 décembre 2026, mais aucun acte publié ne le confirme à ce jour. Pour les cheminées, le verre plat, les aciers pour béton, les isolants et le bois de charpente, nous n'avons trouvé aucun projet de demande publié.</span><span lang="en">In practice, progress is slower. On 10 December 2026, only cement has a standardisation request that is adopted and published under the new Regulation, since July 2025. Its standard is expected in June 2027. For doors and windows, the Commission presented the request as adopted on 4 December 2026, but no published act confirms this yet. For chimneys, flat glass, reinforcing steel, thermal insulation and structural timber, we found no published draft request.</span></p>
-<p><span lang="fr">Attention au béton préfabriqué et à l'acier de construction. Leurs normes récentes relèvent de l'ancien règlement de 2011 : elles n'ouvrent pas de DPP.</span><span lang="en">Take care with precast concrete and structural steel. Their recent standards come under the old 2011 Regulation: they do not open a DPP.</span></p>
-<p><span lang="fr">Chaque date du plan est celle de la décision. L'obligation s'applique en principe un an plus tard. Le DPP demande en plus un acte délégué propre, puis un délai de 18 mois.</span><span lang="en">Each date in the plan is a decision date. The obligation applies in principle one year later. The DPP also needs its own delegated act, followed by an 18-month period.</span></p>
-<p class="maj"><span lang="fr">Point au 10 décembre 2026, d'après les sources publiques consultées.</span><span lang="en">Status on 10 December 2026, from the public sources we read.</span></p>
-<p class="src"><span lang="fr">Sources : COM(2025) 772 final (Premier plan de travail CPR 2026-2029), tableau 3 ; Décision d'exécution C(2025) 4828 (demande de normalisation ciment, chaux et autres liants hydrauliques) ; Règlement (UE) 2024/3110 (Règlement Produits de Construction, CPR), art. 5, 22 et 75 ; Commission européenne, DG GROW, conférence DPP CPR du 4 décembre 2026.</span><span lang="en">Sources: COM(2025) 772 final (First CPR Working Plan for 2026-2029), table 3; Implementing Decision C(2025) 4828 (standardisation request for cement, building limes and other hydraulic binders); Regulation (EU) 2024/3110 (Construction Products Regulation, CPR), Art. 5, 22 and 75; European Commission, DG GROW, CPR DPP conference of 4 December 2026.</span></p>
 </div>
 <div class="frise">
 <ol class="years" aria-label="Calendrier par avancement réel">
@@ -234,8 +245,18 @@ figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
 <p class="note-frise"><span lang="fr">classement par avancement réel au 10/12/2026 ; dates du plan entre parenthèses</span><span lang="en">ordered by actual progress on 10/12/2026; plan dates in brackets</span></p>
 </div>
 </div>
+<details class="suite">
+<summary><span class="ouvrir"><span lang="fr">Lire la suite et voir la diapositive</span><span lang="en">Read more and see the slide</span></span><span class="fermer"><span lang="fr">Réduire</span><span lang="en">Show less</span></span></summary>
+<div class="txt">
+<p><span lang="fr">Sur le terrain, le rythme est plus lent. Au 10 décembre 2026, seul le ciment a une demande de normalisation adoptée et publiée sous le nouveau règlement, depuis juillet 2025. Sa norme est attendue pour juin 2027. Pour les portes et fenêtres, la Commission a présenté la demande comme adoptée le 4 décembre 2026, mais aucun acte publié ne le confirme à ce jour. Pour les cheminées, le verre plat, les aciers pour béton, les isolants et le bois de charpente, nous n'avons trouvé aucun projet de demande publié.</span><span lang="en">In practice, progress is slower. On 10 December 2026, only cement has a standardisation request that is adopted and published under the new Regulation, since July 2025. Its standard is expected in June 2027. For doors and windows, the Commission presented the request as adopted on 4 December 2026, but no published act confirms this yet. For chimneys, flat glass, reinforcing steel, thermal insulation and structural timber, we found no published draft request.</span></p>
+<p><span lang="fr">Attention au béton préfabriqué et à l'acier de construction. Leurs normes récentes relèvent de l'ancien règlement de 2011 : elles n'ouvrent pas de DPP.</span><span lang="en">Take care with precast concrete and structural steel. Their recent standards come under the old 2011 Regulation: they do not open a DPP.</span></p>
+<p><span lang="fr">Chaque date du plan est celle de la décision. L'obligation s'applique en principe un an plus tard. Le DPP demande en plus un acte délégué propre, puis un délai de 18 mois.</span><span lang="en">Each date in the plan is a decision date. The obligation applies in principle one year later. The DPP also needs its own delegated act, followed by an 18-month period.</span></p>
+<p class="maj"><span lang="fr">Point au 10 décembre 2026, d'après les sources publiques consultées.</span><span lang="en">Status on 10 December 2026, from the public sources we read.</span></p>
+<p class="src"><span lang="fr">Sources : COM(2025) 772 final (Premier plan de travail CPR 2026-2029), tableau 3 ; Décision d'exécution C(2025) 4828 (demande de normalisation ciment, chaux et autres liants hydrauliques) ; Règlement (UE) 2024/3110 (Règlement Produits de Construction, CPR), art. 5, 22 et 75 ; Commission européenne, DG GROW, conférence DPP CPR du 4 décembre 2026.</span><span lang="en">Sources: COM(2025) 772 final (First CPR Working Plan for 2026-2029), table 3; Implementing Decision C(2025) 4828 (standardisation request for cement, building limes and other hydraulic binders); Regulation (EU) 2024/3110 (Construction Products Regulation, CPR), Art. 5, 22 and 75; European Commission, DG GROW, CPR DPP conference of 4 December 2026.</span></p>
+</div>
 <figure class="diapo"><a href="assets/cpr-working-plan-2026-12-04.jpg" class="zoom"><img src="assets/cpr-working-plan-2026-12-04.jpg" width="1600" height="899" alt="Diapositive de la Commission européenne &quot;CPR Working Plan&quot; : les familles de produits de construction, colorées selon l'avancement des travaux de normalisation au 4 décembre 2026." data-alt-en="European Commission slide &quot;CPR Working Plan&quot;: the construction product families, coloured by the progress of standardisation work on 4 December 2026." loading="lazy" decoding="async"></a>
 <figcaption><span class="cap"><span lang="fr">Plan de travail CPR, Commission européenne (DG GROW), conférence du 4 décembre 2026. Orange : demande de normalisation adoptée. Bleu : travaux en cours. Vert : travaux pas encore commencés. Le béton préfabriqué (1) et les produits métalliques de structure (20) sont en orange au titre de l'ancien règlement de 2011.</span><span lang="en">CPR Working Plan, European Commission (DG GROW), conference of 4 December 2026. Orange: standardisation request adopted. Blue: work in progress. Green: work not yet started. Precast concrete (1) and structural metallic products (20) are orange under the old 2011 Regulation.</span></span><a class="agrandir" href="assets/cpr-working-plan-2026-12-04.jpg"><span lang="fr">Agrandir l'image</span><span lang="en">Enlarge the image</span></a></figcaption></figure>
+</details>
 </div></section>
 
 <section class="s night" id="methode"><div class="wrap method-band">
