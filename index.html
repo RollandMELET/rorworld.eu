@@ -20,14 +20,15 @@
 --paper:#F4F6F8;--ink:#16202B;--ink-soft:#55636F;--rule:#D3D9DE;--green:#92D050;--green-ink:#3F6E1A;--neon:#39FF14;--flag:#A8492A;
 --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;--serif:Literata,Charter,Georgia,serif}
 *{box-sizing:border-box}html,body{margin:0}
-html{scroll-padding-top:16px}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 :root[data-lang="fr"] [lang="en"],:root[data-lang="en"] [lang="fr"]{display:none!important}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 @media(min-width:768px){.wrap{padding:0 32px}}
 .mock{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#2A3442;color:var(--on-night);padding:7px 16px;text-align:center}
-.top{background:var(--night);color:var(--on-night);border-bottom:1px solid #1C2430}
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:var(--on-night);border-bottom:1px solid #1C2430}
+@media(max-width:700px){html{scroll-padding-top:104px}}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .name{font:500 15px var(--mono);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .cur{color:var(--neon)}
@@ -45,6 +46,7 @@ nav a[aria-current]{color:var(--on-night);border-bottom:1px solid var(--green)}
 .label{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 16px}
 .label .n{margin-right:12px;opacity:.7}
 h1{font:600 clamp(34px,5.6vw,62px)/1.05 var(--sans);letter-spacing:-.025em;margin:0 0 32px;max-width:15em;text-wrap:balance}
+h1 .h1b{display:block;margin-top:.4em}
 h2{font:600 clamp(26px,3.4vw,38px)/1.12 var(--sans);letter-spacing:-.015em;margin:0 0 20px;max-width:20em;text-wrap:balance}
 h3{font:600 19px/1.3 var(--sans);margin:0 0 6px}
 .intro{font:400 clamp(17px,1.6vw,19px)/1.65 var(--serif);color:var(--ink-soft);max-width:32em;margin:0 0 18px}
@@ -67,11 +69,11 @@ section.s{padding:112px 0}
 .flash .label{color:var(--night)}
 .flash .intro{color:var(--night)}
 .mantra{border-left:3px solid var(--night);padding:6px 0 6px 22px;margin:0 0 44px;max-width:38em;font:400 clamp(17px,1.75vw,21px)/1.55 var(--serif)}
-.sca{background:var(--night);color:var(--neon);font:700 .9em var(--sans);letter-spacing:.02em;padding:.04em .32em;white-space:nowrap}
+.sca{background:var(--night);color:#fff;font:700 .9em var(--sans);letter-spacing:.02em;padding:.04em .32em;white-space:nowrap}
 .mantra .who{display:block;margin-top:10px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.flash .btn.main{background:var(--night);color:var(--neon)}
-.flash .btn.main:hover{background:#000;color:#fff}
-.flash .btn.alt{border-color:var(--night);color:var(--night)}
+.flash .btn.main{background:var(--night);color:#fff}
+.flash .btn.main:hover{background:#fff;color:var(--night);border-color:var(--night)}
+.flash .btn.alt{background:#fff;border-color:var(--night);color:var(--night)}
 .flash .btn.alt:hover{background:var(--night);color:var(--neon)}
 .open{padding:96px 0 104px}
 @media(max-width:767px){.open{padding:56px 0 64px}}
@@ -100,8 +102,8 @@ ol.ways span.d{color:var(--on-night-soft);font-size:16px;line-height:1.55;displa
 
 /* fond clair */
 .paper{background:var(--paper)}
-.paper .btn.main{background:var(--night);color:var(--neon)}
-.paper .btn.main:hover{background:#000;color:#fff}
+.paper .btn.main{background:var(--night);color:#fff}
+.paper .btn.main:hover{background:#fff;color:var(--night);border-color:var(--night)}
 .paper .btn.alt{border-color:var(--ink);color:var(--ink)}
 .paper .btn.alt:hover{background:var(--ink);color:#fff}
 section.paper+section.paper{border-top:1px solid var(--rule)}
@@ -212,7 +214,7 @@ figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
 <main>
 <section class="flash open"><div class="wrap">
 <p class="label"><span lang="fr">Rolland Mélet, RoRworld · DPP CPR</span><span lang="en">Rolland Mélet, RoRworld · CPR DPP</span></p>
-<h1><span lang="fr">Le DPP des produits de construction est complexe. Bien préparé, il devient simple.</span><span lang="en">The digital product passport for construction products is complex. With good preparation, it becomes simple.</span></h1>
+<h1><span lang="fr">Le DPP des produits de construction est complexe. <span class="h1b">Bien préparé, il devient simple.</span></span><span lang="en">The digital product passport for construction products is complex. <span class="h1b">With good preparation, it becomes simple.</span></span></h1>
 <blockquote class="mantra"><span lang="fr">Mon objectif est de faire en sorte que le DPP construction (DPP-CPR) soit <strong class="sca">SIMPLE, CLAIR ET ABORDABLE</strong>, même pour les plus petits artisans, car il sert À MON AVIS l'un des plus nobles projets de notre temps : la nécessaire neutralité climatique de l'Europe d'ici 2050.</span><span lang="en">My ambition: to make the digital product passport for construction products (CPR DPP) <strong class="sca">SIMPLE, CLEAR AND AFFORDABLE</strong>, even for the smallest craft businesses, because it serves one of the noblest projects of our time: the climate neutrality Europe must reach by 2050.</span><span class="who">Rolland Mélet</span></blockquote>
 <div class="btns"><a class="btn main" href="veille.html#inscription-bloc" data-int="veille.html#inscription-bloc"><span lang="fr">Recevoir la veille DPP CPR</span><span lang="en">Receive the CPR DPP watch</span></a><span lang="fr"><a class="btn alt" href="mailto:rolland.melet@rorworld.eu?subject=Demande%20d%E2%80%99appel">Demander un appel</a></span><span lang="en"><a class="btn alt" href="mailto:rolland.melet@rorworld.eu?subject=Call%20request">Request a call</a></span></div>
 </div></section>
