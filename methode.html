@@ -238,13 +238,6 @@ RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 
    try{var u=new URL(location.href);u.searchParams.set('lang',b.dataset.set);history.replaceState(null,'',u)}catch(e){}
   });
  });
- var f=document.getElementById('inscription');
- if(f){f.addEventListener('submit',function(e){
-  e.preventDefault();var m=f.querySelector('input').value.trim();if(!m)return;
-  var fr=d.dataset.lang==='fr';
-  location.href='mailto:rolland.melet@rorworld.eu?subject='+encodeURIComponent(fr?'Inscription à la veille DPP CPR':'CPR DPP watch subscription')
-   +'&body='+encodeURIComponent((fr?'Merci de m’inscrire à la veille DPP CPR : ':'Please add me to the CPR DPP watch: ')+m);
- });}
  poser(d.dataset.lang);
 })();
 </script>
