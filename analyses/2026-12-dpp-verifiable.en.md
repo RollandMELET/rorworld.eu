@@ -40,9 +40,9 @@ This article is for readers who want to go to the heart of the subject: regulato
 
 Rolland Mélet, RoRworld · 18 December 2026 · English version
 
-![A DPP card with four lines. Two public data items stay readable: ‘Made in Munich’ and ‘Commodity code’. Two restricted data items are replaced by their salted hash. The four lines join into a single registry seal. Caption: sign everything, reveal nothing.](https://rorworld.eu/assets/analyses/2026-12-dpp/entete-og.png)
+![A DPP card with four lines. Two public data items stay readable: ‘Made in Munich’ and ‘Commodity code’. A salted hash replaces each of the two restricted data items. The four lines join into a single registry seal. Caption: sign everything, reveal nothing.](https://rorworld.eu/assets/analyses/2026-12-dpp/entete-og-en.png)
 
-*Sign everything, reveal nothing. Restricted data enters the proof only through its salted hash.*
+*Sign everything, reveal nothing. Restricted data enter the proof only as a salted hash.*
 
 How to read this note: the quotations below come from several texts. Their colour shows the source:
 - ■ [Implementing Regulation (EU) 2026/1778 (DPP registry)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778)
