@@ -40,7 +40,7 @@ This article is for readers who want to go to the heart of the subject: regulato
 
 Rolland Mélet, RoRworld · 18 December 2026 · English version
 
-![A DPP card with four lines. Two public data items stay in clear: ‘Made in Munich’ and ‘Commodity code’. Two restricted data items are replaced by their salted hash. The four lines converge on one registry seal. Caption: sign everything, reveal nothing.](https://rorworld.eu/assets/analyses/2026-12-dpp/entete-og.png)
+![A DPP card with four lines. Two public data items stay readable: ‘Made in Munich’ and ‘Commodity code’. Two restricted data items are replaced by their salted hash. The four lines join into a single registry seal. Caption: sign everything, reveal nothing.](https://rorworld.eu/assets/analyses/2026-12-dpp/entete-og.png)
 
 *Sign everything, reveal nothing. Restricted data enters the proof only through its salted hash.*
 
@@ -51,7 +51,7 @@ How to read this note: the quotations below come from several texts. Their colou
 
 **Note to the reader.** To make this note easier to follow, it says ‘manufacturer’. When you read ‘manufacturer’, read ‘economic operator’, as defined in the regulations cited.
 
-> **In one sentence.** For construction, the Commission is considering that registering the DPP would count as signing the declaration of performance. But to verify a signature, you need all the data that it covers, trade secrets included. Salted hashes would make it possible to sign everything and reveal nothing, but the current texts do not yet provide for this.
+> **In one sentence.** For construction, the Commission is considering that registering the DPP would count as signing the declaration of performance. But to verify a signature, you need all the data that it covers, trade secrets included. Salted hashes would make it possible to sign everything and reveal nothing, but the current texts do not expressly provide for this.
 >
 
 ## The context
@@ -60,7 +60,7 @@ On 4 December 2026, the European Commission held the workshop [‘Digital Produc
 
 > “So the manufacturer completes the DPP, the DPP service provider register it, the registry verifies the data, then there is this proof seal [...] and then the DOPC is considered signed. So this is when the product legally is placed on the market from the point of view of the DOPC.”
 
-*Oscar Nieto, European Commission, workshop of 4 December 2026 (public webcast, 11:20).*
+*Oscar Nieto, European Commission, workshop of 4 December 2026 (public webcast, 11:20, clock time).*
 
 ![Slide ‘Registration signs the DoPC’ presented by Oscar Nieto at the workshop of 4 December 2026.](https://rorworld.eu/assets/analyses/2026-12-dpp/diapo-07.png)
 
@@ -74,9 +74,9 @@ The registry already exists. Its rules are set by [Implementing Regulation 2026/
 
 ### 1.1 What happens when you register
 
-Diagram: What happens at registration. The four steps of registration. Step 1, request: the manufacturer, or its DPP service provider, contacts the registry. Step 2, full reading: the whole DPP card goes into the registry, restricted data included. The registry confirms 5 points (Art. 8(7)). Step 3, minimal storage: the registry keeps the identifiers, the commodity code, the reference to the DPP service provider and the proof elements (Art. 8(9)). Step 4, proof: a document states which product, who, when, and carries the hash. A qualified electronic seal guarantees it. The manufacturer generates and downloads it (Art. 9(1)).
+Diagram: What happens at registration. The four steps of registration. Step 1, request: the manufacturer, or its DPP service provider, contacts the registry. Step 2, full reading: the registry reads the content of the DPP card, without excluding restricted data. The registry confirms 5 points (Art. 8(7)). Step 3, minimal storage: the registry keeps the identifiers, the commodity code, the reference to the DPP service provider and the proof elements (Art. 8(9)). Step 4, proof: a document states which product, who, when, and carries the hash. A qualified electronic seal guarantees it. The manufacturer, or a third party acting on its behalf, generates and downloads it (Art. 9(1), 9(2) and 9(4)).
 
-*The registry reads everything, keeps the minimum and issues a proof.*
+*The registry reads the content, keeps the minimum and issues a proof.*
 
 **Step 1**
 
@@ -100,9 +100,9 @@ The registry keeps the identifiers, the commodity code, the reference to the ser
 
 #### Proof
 
-The manufacturer can then generate a proof of registration at any time and download it. [Art. 9(1)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9)
+The manufacturer, or a third party acting on its behalf, can then generate a proof of registration at any time and download it. [Art. 9(1), 9(2) and 9(4)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9)
 
-The proof is a secure electronic document. It contains at least four items [(Art. 9(2))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9):
+The proof is a secure electronic document. It contains at least five data items, which this note groups into four items [(Art. 9(2))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9):
 
 **Item 1**
 
@@ -128,11 +128,11 @@ The date and time of registration, validated by an electronic time stamp of the 
 
 A hash of the version of the DPP.
 
-A qualified electronic seal guarantees the whole document ([eIDAS (electronic identification and trust services), Art. 3, point 27](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_3)). The seal relies on a qualified certificate that complies with [Art. 38](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_38) [(Art. 9(3))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). Once generated, this document stays downloadable in the registry for 90 days. After that, the operator can generate a new one at any time. The registration itself does not stop after 90 days [(Art. 9(4))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9).
+A qualified electronic seal guarantees the whole document ([eIDAS (electronic identification and trust services), Art. 3, point 27](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_3)). The seal relies on a qualified certificate that complies with [Art. 38](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_38) [(Art. 9(3))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). Once generated, this document stays downloadable in the registry for 90 days. After that, the operator can generate a new one at any time. The registration itself does not stop after 90 days [(Art. 9(4)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9) and [10(3))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_10).
 
 ### 1.2 How to use the proof to verify the signature
 
-Diagram: Munich, Shenzhen: the signature chain. The signature chain. The supplier signs a verifiable credential: "Made in Munich". The manufacturer reuses it as is in its DPP, with the supplier's signature. The registry seals the hash of the whole DPP. An authority finds that the product really comes from Shenzhen. The signed declaration is first evidence against the manufacturer. In some cases, the manufacturer can then claim against the supplier.
+Diagram: Munich, Shenzhen: the signature chain. The signature chain. The supplier signs a verifiable credential: "Made in Munich". The manufacturer reuses it as is in its DPP, with the supplier's signature. The registry seals the hash of the whole DPP. An authority finds that the product really comes from Shenzhen. The registered declaration would be evidence against the manufacturer. A claim against the supplier could exist, depending on the applicable law.
 
 *Two nested signatures. If the data is false, we know who issued it.*
 
@@ -140,14 +140,14 @@ In Regulation 2026/1778, the proof ‘shall serve as evidence, including vis-à-
 
 For construction, the Commission wants to go further. According to Oscar Nieto (workshop of 4 December), registration would take the place of signing the declaration of performance and conformity (DoPC), and would mark the placing on the market. The Commission still presents this approach as open to discussion from a legal point of view.
 
-**An example.** A manufacturer declares in its DPP that its product is made in Munich. Once registered, this declaration is fixed and can be enforced against the manufacturer. If the manufacturer changes it, it registers a new version, and the registry keeps the history of the versions [(Art. 10(2))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_10). If an authority finds that the product in fact comes from Shenzhen, the signed declaration serves as evidence against the manufacturer. And if the manufacturer took the information in good faith from a supplier, it can, depending on the case, take action against that supplier: liability passes down the chain as a cascade.
+**An example, in the model the Commission is considering.** A manufacturer declares in its DPP that its product is made in Munich. If signing by registration were adopted, this declaration would be fixed at the date of registration. If the manufacturer changes it, it registers a new version, and the registry keeps the history of the versions [(Art. 10(2))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_10). If an authority finds that the product in fact comes from Shenzhen, the registered declaration would serve as evidence against the manufacturer. If it took the information in good faith from a supplier, a claim against that supplier could exist, depending on the law that governs their contract.
 
-**Technically, the cascade works through encapsulation.** The supplier signs its own data itself, for example as a verifiable credential ([W3C (World Wide Web Consortium) Verifiable Credentials 2.0](https://www.w3.org/TR/vc-data-model-2.0/)). The manufacturer includes it as it is in its DPP, with the supplier's signature, or links to it with its hash. The hash sealed by the registry then covers this credential. The person who verifies can check both levels: the manufacturer did declare this on this date, and the supplier did sign this data. If the data is false, you know who issued it. According to Oscar Nieto's presentation (workshop of 4 December), the construction DPP provides for this link only for key parts: the DPP of the final product contains a link to the DPP of the key part. For the other data from suppliers, nothing is organised yet.
+**Technically, the cascade works through encapsulation.** The supplier signs its own data itself, for example as a verifiable credential ([W3C (World Wide Web Consortium) Verifiable Credentials 2.0](https://www.w3.org/TR/vc-data-model-2.0/)). The manufacturer includes it as it is in its DPP, with the supplier's signature, or links to it with its hash. The hash sealed by the registry then covers this credential. The person who verifies can check both levels: the manufacturer did declare this on this date, and the supplier did sign this data. If the data is false, you know who issued it. According to Oscar Nieto's presentation (workshop of 4 December), the construction DPP provides this link only for key parts (slide: ‘No other links to constituents’): the DPP of the final product contains a link to the DPP of the key part. For other supplier data, the mechanism described here would still have to be defined.
 
 > **Stable does not mean accurate.** The signature proves two things: the data has not changed since registration, and it binds the manufacturer. It does not prove that the data is accurate. Other controls deal with accuracy: the notified body, when the assessment system requires it, and otherwise market surveillance, after the event.
 >
 
-Such a signature is verified by a known and standardised mechanism, for example in the [W3C Verifiable Credentials 2.0](https://www.w3.org/TR/vc-data-model-2.0/) model and in [RFC 7515 (JSON Web Signature)](https://www.rfc-editor.org/rfc/rfc7515) of the IETF (Internet Engineering Task Force). Only the signatory can produce the signature. Everyone else repeats the calculation, in three steps:
+Such a signature is verified by a known and standardised mechanism, for example in the [W3C Verifiable Credentials 2.0](https://www.w3.org/TR/vc-data-model-2.0/) model and in [RFC 7515 (JSON Web Signature)](https://www.rfc-editor.org/rfc/rfc7515) of the IETF (Internet Engineering Task Force). Only the signatory can produce the signature. Others verify it with the signatory's public key; in this model, they also recalculate the hash, in three steps:
 
 Diagram: The three actions of the verifier. The three actions of the verifier. Action 1: the verifier checks the seal of the proof against the EU trusted lists. Action 2: the verifier recalculates the hash from the publicly visible data and compares it with the hash in the proof. If they are identical, the DPP has not changed since registration. This works only if the hash covers only what is visible. Action 3: the verifier reads in the proof who declared, and when.
 
@@ -171,31 +171,31 @@ You obtain the version of the DPP from the service provider and recalculate its 
 
 The proof says which manufacturer made the declaration, and at what time. This is what would replace its signature.
 
-**Who verifies?** Anyone: a customer, an intermediary, a recycler, an authority. You could give the calculation to the DPP service provider and send back only an alert. But the manufacturer pays the service provider. The whole principle of a signature is that everyone can repeat the calculation themselves, without trusting anyone.
+**Who verifies?** Anyone: a customer, an intermediary, a recycler, an authority. You could give the calculation to the DPP service provider and send back only an alert. But the service provider acts on behalf of the manufacturer. A verification that serves as proof must be repeatable without relying on it: this is the very principle of a signature.
 
 > **Warning: in this model, the manufacturer does not sign.** The registry seals the proof, with the seal of the Commission. The identity of the manufacturer appears in the proof, and this is what replaces its signature.
 >
 
-One practical question remains. The registry does not publish the proof: the manufacturer generates it and downloads it [(Art. 9(1) and 9(4))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). If it must serve as a signature visible when the QR (Quick Response) code is scanned, who displays it, and where? In the DPP at the service provider, or directly from the registry? The delegated act will have to say.
+One practical question remains. The registry does not publish the proof: the manufacturer, or a third party acting on its behalf, generates it and downloads it [(Art. 9(1), 9(2) and 9(4))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). If it must serve as a signature visible when the QR (Quick Response) code is scanned, who displays it, and where? In the DPP at the service provider, or directly from the registry? The delegated act will have to say.
 
 ### 1.3 The consequences
 
-Diagram: The registry sees everything. The registry sees everything. At step 2, the DPP card goes under the magnifying glass of the registry. The restricted data, "Rate of 12%" and "Technical documentation", are readable there. Behind it are the cards of other manufacturers. A central registry is a central point of risk. The hash in the proof covers the whole DPP version, trade secrets included. Without the restricted data, the public cannot redo the calculation. Only authorities with access could.
+Diagram: The registry sees everything. The registry sees everything. At step 2, the DPP card goes under the magnifying glass of the registry. The restricted data, "Rate of 12%" and "Technical documentation", would be readable there, as article 8(7) is worded. Behind it are the cards of other manufacturers. A central registry is a central point of risk. The hash in the proof covers the whole DPP version, trade secrets included. Without the restricted data, the public cannot redo the calculation. Only authorities with access could.
 
 *Read as written, the hash covers everything, trade secrets included.*
 
-So far, everything seems simple. But as is often the case, the devil is in the detail: the problem appears when you look at what the hash covers.
+So far, everything seems simple. The problem appears when you look at what the hash covers.
 
-Everything depends on action 2. **To recalculate a hash, you need all the data that it covers.** A signature is verified as a whole: you need all the signed items, in clear or as a salted hash. Now the regulation speaks of ‘a hash of the version of the digital product passport for which the proof is generated’ [(Art. 9(2)(e))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). It does not separate the public part from the restricted part. Read as it stands, the hash therefore covers the whole version of the DPP, trade secrets included.
+Everything depends on action 2. **To recalculate a hash, you need all the data that it covers.** A signature is verified as a whole: you need all the signed items, in clear or as a salted hash. Now the regulation speaks of ‘a hash of the version of the digital product passport for which the proof is generated’ [(Art. 9(2)(e))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). The regulation defines it as calculated on the ‘relevant electronic data’ of that version (Art. 2, point 16), without separating the public part from the restricted part. Read in the widest sense, the hash therefore covers the whole version of the DPP, trade secrets included.
 
 Three consequences follow:
 - **To verify the whole signature, you need access to the secrets.** Without the restricted data, the public cannot repeat the calculation. Only authorised authorities could.
-- **The registry, for its part, sees everything.** At step 2, it reads the full DPP, secrets included. Thierry Berset (Construction Products Europe) stressed this at the same workshop: a central registry is a central point of risk (webcast, 11:47). A breach would expose the confidential data of all manufacturers.
+- **As the regulation is worded, the registry sees everything.** Article 8(7) has it ‘read the digital product passport content’, without excluding restricted data. Thierry Berset (Construction Products Europe) noted this at the same workshop: as the process is described today, the registry accesses the full content, restricted data included, and a central registry is a central point of risk (webcast, 11:47). A breach would expose the confidential data of all manufacturers.
 - **The proof must last.** If it takes the place of the signature of the DoPC (declaration of performance and conformity), it must stay verifiable as long as the DPP, that is up to 25 years after the last product of the type is placed on the market. But the seal relies on a certificate that will expire one day. In fifteen years, how will we still verify today's proof?
 
 ### 1.4 How to sign the restricted data too, without showing it?
 
-Diagram: Salt and hash. Salt and hash. Without salt, anyone can find the 12% rate behind its hash. They try 11%, 12% and 13%. The correct value gives the same hash. Step 1: the manufacturer adds a salt to the 12% rate and gets a salted hash. A salt is a small random value. Step 2: the DPP card carries the public data and the hashes of the restricted data. A single sealed hash covers everything. Step 3: the authority receives the data and its salt. It recalculates the hash and compares it with the sealed hash. Nothing has changed.
+Diagram: Salt and hash. Salt and hash. Without salt, anyone can find the 12% rate behind its hash. They try 11%, 12% and 13%. The correct value gives the same hash. Step 1: the manufacturer adds a salt to the 12% rate and gets a salted hash. A salt is a long random value (at least 128 bits). Step 2: the DPP card carries the public data and the hashes of the restricted data. A single sealed hash covers everything. Step 3: the authority receives the data and its salt. It recalculates the hash and compares it with the sealed hash. Nothing has changed.
 
 *With a salt, the signature covers everything and reveals nothing.*
 
@@ -213,7 +213,7 @@ A simple mechanism makes this possible, without showing anything:
 
 The manufacturer calculates the hash of each restricted data item, after adding a ‘salt’ to it.
 
-A salt is a small random value. Without a salt, you could guess a simple data item (a 12% rate, for example) by trying all the values.
+A salt is a long random value (at least 128 bits, as RFC 9901 requires), different for each data item. Without a salt, you could guess a simple data item (a 12% rate, for example) by trying all the values.
 
 **Step 2**
 
@@ -231,7 +231,7 @@ The manufacturer keeps each restricted data item with its salt, or gives them to
 
 The salt is never published. A third party does not need it: it verifies the whole with the public data and the published hashes.
 
-Why a hash rather than encryption? Encrypted data stays stored somewhere. If a key leaks, or if the encryption is broken in fifteen years, everything comes out. A hash reveals nothing. This mechanism is standardised by [RFC 9901 (Selective Disclosure for JSON Web Tokens)](https://www.rfc-editor.org/rfc/rfc9901) of the IETF.
+Why a hash rather than encryption? Encrypted data stays stored somewhere. If a key leaks, or if the encryption is broken in fifteen years, everything comes out. A hash with a long salt reveals nothing about the data. This mechanism is standardised by [RFC 9901 (Selective Disclosure for JSON Web Tokens)](https://www.rfc-editor.org/rfc/rfc9901) of the IETF.
 
 **Why not two signatures,** one for the public data and one for the restricted data? It would be heavier to manage for everyone, and the registry issues only one proof per version of the DPP.
 
@@ -258,21 +258,21 @@ None of the texts read says that registration counts as signing the DoPC. Oscar 
 
 **What the text says**
 
-The registry ‘shall read the digital product passport content’ to verify it [(Art. 8(7))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_8), without separating public and restricted data. For its part, the CPR requires that trade secrets are protected (the CPR and Directive 2016/943 both say ‘trade secrets’) [(Art. 78(g))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3110#art_78).
+The registry ‘shall read the digital product passport content’ to verify it [(Art. 8(7))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_8), without separating public and restricted data. For its part, the CPR requires that trade secrets, within the meaning of Art. 2(1) of Directive 2016/943, are protected [(Art. 78(g))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3110#art_78).
 
 **What is missing**
 
-None of the texts read says how to reconcile the two: must the registry also read the trade secrets?
+None of the texts read says how to reconcile the two: must the registry also read the trade secrets? The Commission presented the technical documentation as a restricted level reserved for authorities (workshop slide). The texts do not say whether the registry reads its content.
 
 ### 2.3 The hash: what does it cover?
 
 **What the text says**
 
-The proof contains ‘a hash of the version of the digital product passport’ [(Art. 9(2)(e))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9).
+The proof contains ‘a hash of the version of the digital product passport’ [(Art. 9(2)(e))](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9). Article 2, point 16, defines it as the output of a cryptographic algorithm applied to the ‘relevant electronic data’ of that version.
 
 **What is missing**
 
-The text does not separate public and restricted data: read as it stands, the hash covers everything (see 1.3). But it does not say in what form the restricted data enters it: in clear, or as salted hashes (see 1.4). This choice decides whether a third party can verify without seeing the secrets.
+The text does not say which data are ‘relevant’: in clear for both public and restricted data, or in clear for public data and as salted hashes for restricted data (see 1.4). This choice decides whether a third party can verify without seeing the secrets.
 
 ### 2.4 The duration: how long does the proof stay verifiable?
 
@@ -294,7 +294,7 @@ The seal relies on a key linked to an identity, here that of the Commission. The
 
 **Who sets this date?** The qualified trust service provider that issues the certificate. The [eIDAS Regulation](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018) only requires that the certificate states the start and the end of its validity ([Annex III](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#anx_III)). It does not set a length. The length depends on the provider that issues the certificate.
 
-**And after that?** A seal applied while the certificate was valid stays valid, provided that you can prove it later. This is the role of the qualified preservation services provided for by eIDAS (Art. [34](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_34) and [40](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_40)). Before each expiry, they add a new qualified time stamp that certifies that everything was valid on that date ([Implementing Regulation 2025/1946](https://eur-lex.europa.eu/eli/reg_impl/2025/1946/oj/eng), ETSI (European Telecommunications Standards Institute) standards of Annex A.2). The DPP service provider that keeps the back-up copy of the passport is well placed to take this role (see 1.3).
+**And after that?** A seal applied while the certificate was valid stays valid, provided that you can prove it later. This is the role of the qualified preservation services provided for by eIDAS (Art. [34](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_34) and [40](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_40)). These services apply the procedures of the ETSI (European Telecommunications Standards Institute) standards cited by [Implementing Regulation 2025/1946](https://eur-lex.europa.eu/eli/reg_impl/2025/1946/oj/eng), which extend the reliability of a signature or seal beyond its technological validity period (eIDAS Art. 34 and 40). Renewing with a new time stamp is one of these techniques. The DPP service provider that keeps the back-up copy of the passport is well placed to take this role (see 1.3).
 
 ### 2.5 Who can fill these gaps?
 
@@ -312,11 +312,12 @@ The texts cited in this note, for further reading. The colours follow the legend
 
 | Article | What it says |
 |---|---|
+| [2026/1778 Art. 2(16)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_2) (Definitions) | Definition of the ‘hash of the version of the DPP’: calculated on the ‘relevant electronic data’. |
 | [2026/1778 Art. 8(7)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_8) (Registration of a digital product passport) | Reading of the content, without separating public and restricted data. |
 | [2026/1778 Art. 8(9)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_8) (Registration of a digital product passport) | What the registry keeps: identifiers, commodity code, reference to the service provider, and the evidence data (who, when, integrity of the DPP). |
 | [2026/1778 Art. 9](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_9) (Proof of registration) | (1) The manufacturer generates the proof at any time. (2) It serves as evidence, including vis-à-vis third parties, that the registration obligation is fulfilled; it contains the product identifier, the commodity code, the identity of the verified operator, the time-stamped date and time, and ‘a hash of the version of the digital product passport’. (3) A qualified electronic seal guarantees it. (4) The document stays downloadable for 90 days. |
 | [2026/1778 Art. 10(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_10) (Registration data management) | Registration data deleted after 10 years *if* Union law does not set a duration. Otherwise, the duration is aligned with that of the DPP. |
-| 2026/1778 Art. [14](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_14), [16](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_16), [21(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_21) | Log files, security of information systems, transmission limited to authorities (market surveillance, consumers, customs). |
+| 2026/1778 Art. [14](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_14), [16](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_16), [21(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1778#art_21) | Log files, security of information systems, possible transmission to authorities (market surveillance, consumers, customs). |
 | [CPR Art. 75(2)(c)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3110#art_75) (Construction digital product passport system) | The delegated act decides who has access to what, while protecting intellectual property rights and sensitive commercial information. |
 | CPR Art. [75(2)(h)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3110#art_75) and [79(2)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3110#art_79) | The delegated act can set ‘more detailed or alternative’ rules to those of the ESPR for the registry. |
 | [CPR Art. 78(g)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R3110#art_78) (Technical design and operation of the digital product passport) | ‘[P]rotection of information that constitutes trade secrets [...] or intellectual property rights shall be ensured’ |
@@ -337,4 +338,4 @@ The texts cited in this note, for further reading. The colours follow the legend
 
 ---
 
-Sources: texts published in the Official Journal of the EU (EUR-Lex links in the annex) and public webcast of the Commission workshop of 4 December 2026. This note is a personal reading of public texts. It does not prejudge the choices of the Commission.
+Sources: texts published in the Official Journal of the EU (EUR-Lex links in the annex) and public webcast of the Commission workshop of 4 December 2026 (https://webcast.ec.europa.eu/technical-workshop-digital-product-passport-system-under-the-construction-products-regulation-2026-12-04), agenda and slides published on the workshop page. This note is a personal reading of public texts. It does not prejudge the choices of the Commission.
