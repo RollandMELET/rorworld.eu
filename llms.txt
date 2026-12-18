@@ -1,0 +1,7 @@
+# Rolland Mélet, RoRworld
+
+> RoRworld SARL est une société de conseil de Rolland Mélet, spécialisée dans le passeport numérique de produit (DPP) pour la construction et le règlement Produits de Construction (CPR).
+
+## Analyses
+
+- [Publier un DPP vérifiable sans livrer ses secrets](https://rorworld.eu/analyses/2026-12-dpp-verifiable.md) : fiche de lecture sur l'accès du registre du DPP aux données restreintes et aux secrets d'affaires (version Markdown intégrale, sources EUR-Lex).
