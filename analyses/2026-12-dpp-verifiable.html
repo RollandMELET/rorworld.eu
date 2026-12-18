@@ -1,0 +1,276 @@
+<!doctype html><html lang="fr" data-lang="fr"><head>
+<!-- Pour l'ouvrier suivant : la page FR pointe vers EUR-Lex en français (langue FR dans l'URL, suffixe fra pour les liens eli). La future page anglaise devra pointer vers EUR-Lex en anglais (langue EN, suffixe eng). --><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230A0E14%27/%3E%3Crect x=%273%27 y=%2711%27 width=%2710%27 height=%272%27 fill=%27%2339FF14%27/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="fr" href="https://rorworld.eu/analyses/2026-12-dpp-verifiable.html">
+<script>
+(function(){
+ var d=document.documentElement,q=null;
+ try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+ var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+ var l=(q==='fr'||q==='en')?q:(/^fr\b/i.test(nav)?'fr':'en');
+ d.dataset.lang=l;d.lang=l;d.dataset.choix=q?'1':'';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<title>Publier un DPP vérifiable sans livrer ses secrets, Rolland Mélet, RoRworld</title>
+<meta name="description" content="Fiche de lecture : l'accès du registre DPP aux données restreintes et aux secrets d'affaires.">
+<style>
+:root{--night:#0A0E14;--night-2:#121821;--on-night:#E8ECF1;--on-night-soft:#8E99A8;--line-night:#26303C;
+--paper:#F4F6F8;--ink:#16202B;--ink-soft:#55636F;--rule:#D3D9DE;--green:#92D050;--green-ink:#3F6E1A;--neon:#39FF14;--flag:#A8492A;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;--serif:Literata,Charter,Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+html{scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:root[data-lang="fr"] [lang="en"],:root[data-lang="en"] [lang="fr"]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+.mock{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#2A3442;color:var(--on-night);padding:7px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:var(--on-night);border-bottom:1px solid #1C2430}
+@media(max-width:700px){html{scroll-padding-top:104px}}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.name{font:500 15px var(--mono);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.cur{color:var(--neon)}
+@media(prefers-reduced-motion:no-preference){.cur{animation:blink 1s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+nav{display:flex;gap:20px;margin-left:auto;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--on-night-soft);padding:4px 0}
+nav a:hover{color:var(--green)}
+nav a[aria-current]{color:var(--on-night);border-bottom:1px solid var(--green)}
+.langs{display:flex;border:1px solid #2A3442;border-radius:2px;font:500 12.5px var(--mono)}
+.langs button{all:unset;cursor:pointer;padding:6px 11px;color:var(--on-night-soft)}
+.langs button[aria-pressed="true"]{background:var(--green);color:var(--night)}
+.langs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:767px){nav{order:3;width:100%;margin-left:0;gap:16px;font-size:11.5px}.langs{margin-left:auto}}
+.label{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 16px}
+.label .n{margin-right:12px;opacity:.7}
+h1{font:600 clamp(34px,5.6vw,62px)/1.05 var(--sans);letter-spacing:-.025em;margin:0 0 32px;max-width:15em;text-wrap:balance}
+h2{font:600 clamp(26px,3.4vw,38px)/1.12 var(--sans);letter-spacing:-.015em;margin:0 0 20px;max-width:20em;text-wrap:balance}
+h3{font:600 19px/1.3 var(--sans);margin:0 0 6px}
+.intro{font:400 clamp(17px,1.6vw,19px)/1.65 var(--serif);color:var(--ink-soft);max-width:32em;margin:0 0 18px}
+p{margin:0 0 14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 15px/1.3 var(--sans);padding:13px 20px;border-radius:2px;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:46px}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+section.s{padding:112px 0}
+@media(max-width:767px){section.s{padding:72px 0}}
+.src{font:400 13px/1.5 var(--sans);color:var(--ink-soft);margin-top:24px}
+.rev{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flag);border:1px dashed var(--flag);padding:3px 8px;margin:0 0 18px}
+.night .rev{color:#D9774F;border-color:#D9774F}
+.flash .rev{color:var(--night);border-color:var(--night)}
+.todo{font:500 12px/1.55 var(--mono);letter-spacing:.04em;color:var(--ink-soft);border:1px dashed var(--rule);padding:14px 16px;max-width:40em;margin:24px 0 0}
+.flash .todo{color:var(--night);border-color:rgba(10,14,20,.45)}
+footer{background:var(--night);color:var(--on-night-soft);padding:72px 0 56px;font-size:13px;line-height:1.7}
+footer .logo{width:190px;height:auto;display:block;margin-bottom:24px}
+footer .c{font:500 15px var(--mono);color:var(--on-night);margin:0 0 28px}
+footer .c a{color:var(--green);text-decoration:none;border-bottom:1px solid currentColor}
+figure{margin:0}
+figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
+/* fiche de lecture */
+:root{--reg:#3F6E1A;--cpr:#A8492A;--sec:#3A4656}
+.src-reg,.src-cpr,.src-sec{font-weight:600}
+.src-reg{color:var(--reg)}.src-cpr{color:var(--cpr)}.src-sec{color:var(--sec)}
+.src-reg a,.src-cpr a,.src-sec a{color:inherit;text-decoration-thickness:2px;text-underline-offset:2px}
+.src-sec{text-decoration:underline dotted 2px;text-underline-offset:3px}
+.src-sec a{text-decoration:underline solid 2px}
+.fiche{padding:64px 0 96px}
+@media(max-width:767px){.fiche{padding:40px 0 64px}}
+.fiche h1{font-size:clamp(32px,5vw,54px);max-width:16em}
+.fiche .lead{font:italic 400 clamp(18px,1.8vw,21px)/1.5 var(--serif);color:var(--ink-soft);max-width:34em;margin:0 0 14px}
+.fiche .by{font:500 13px var(--mono);letter-spacing:.06em;margin:0 0 36px}
+.fiche .col>p,.fiche .col>ul,.fiche .col>details,.fiche .col>h2,.fiche .col>h3{max-width:44em}
+.fiche h2{margin-top:72px;padding-top:28px;border-top:1px solid var(--ink)}
+.fiche h2.annexe{margin-top:88px}
+.fiche h3{font-size:21px;margin:44px 0 14px;max-width:34em}
+.fiche p{font-size:17px}
+.fiche ul{padding-left:1.2em;margin:0 0 18px}.fiche li{margin-bottom:10px}
+.fiche a{text-underline-offset:2px}
+.sm,.fiche small{font:italic 400 14.5px/1.55 var(--sans);color:var(--ink-soft)}
+p.sm{margin:0 0 12px}
+ul.legende{list-style:none;padding:0;border-top:1px solid var(--rule)}
+ul.legende li{padding:10px 0;border-bottom:1px solid var(--rule);margin:0;font-size:15.5px}
+ul.legende li span{font-size:20px;margin-right:8px;vertical-align:-2px}
+/* encadrés */
+.enc{margin:36px 0;padding:24px 26px;max-width:46em}
+.enc p{margin:0;max-width:none}
+.enc.resume{background:var(--night);color:var(--on-night);border-left:6px solid var(--neon);font:400 clamp(17px,1.7vw,20px)/1.6 var(--sans);padding:30px 30px}
+.enc.resume strong{color:var(--neon)}
+.enc.resume .src-sec{color:#fff;font-weight:700}
+.enc.conclusion{background:#fff;border:2px solid var(--green-ink);border-left-width:8px}
+.enc.conclusion p{font:600 clamp(18px,1.8vw,21px)/1.5 var(--sans)}
+.enc.conclusion strong{color:var(--green-ink)}
+.enc.attention{border:1px dashed var(--flag);border-left:4px solid var(--flag);background:transparent;padding:16px 20px}
+.enc.attention strong{color:var(--flag)}
+/* cases */
+.cases{display:grid;gap:16px;margin:28px 0 32px}
+@media(min-width:900px){.cases{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
+.case-i{background:#fff;border:1px solid var(--rule);border-top:2px solid var(--ink);padding:18px 18px 8px}
+.case-i.alerte{border-top:4px solid var(--flag);background:#FBF3EF}
+.case-i .cl{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);margin:0 0 6px}
+.case-i.alerte .cl{color:var(--flag)}
+.case-i h3{font-size:18px;margin:0 0 10px}
+.case-i p{font-size:15.5px;line-height:1.55;margin:0 0 10px}
+.case-i p.sm{font-size:13.5px;color:var(--ink-soft);margin-top:-2px}
+/* repliable */
+details.rep{border:1px solid var(--ink);background:#fff;margin:28px 0;padding:0}
+details.rep summary{cursor:pointer;font:600 17px/1.4 var(--sans);padding:16px 20px;list-style:none;display:flex;gap:12px;align-items:baseline}
+details.rep summary::-webkit-details-marker{display:none}
+details.rep summary::before{content:"+";font:500 20px var(--mono);color:var(--green-ink);width:16px;flex:none}
+details.rep[open] summary::before{content:"\2212"}
+details.rep[open] summary{border-bottom:1px solid var(--rule)}
+details.rep summary:focus-visible{outline:2px solid var(--night);outline-offset:-4px}
+details.rep p{padding:0 20px;font-size:16px;margin:14px 0}
+details.rep p:last-child{margin-bottom:0;padding-bottom:18px}
+/* citation à compléter */
+.todo-box{border:1px dashed var(--flag);padding:20px 22px;margin:28px 0;max-width:46em;background:#FBF3EF}
+.todo-box blockquote{margin:0 0 12px;border-left:4px solid var(--flag);padding:4px 0 4px 18px;font:italic 400 clamp(18px,2vw,22px)/1.5 var(--serif)}
+.todo-box blockquote p{margin:0}
+.slide-slot{border:1px dashed var(--ink-soft);aspect-ratio:16/9;max-width:520px;display:grid;place-items:center;text-align:center;font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft);padding:12px;background:#fff}
+/* tableaux */
+.tab{margin:24px 0 32px;overflow-x:auto}
+.tab table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+.tab th{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}
+.tab td{vertical-align:top;border-bottom:1px solid var(--rule);padding:14px 18px 14px 0}
+.tab td:first-child{width:34%}
+.tab small.int{display:block;margin-top:4px}
+@media(max-width:767px){
+ .tab table,.tab tbody,.tab tr,.tab td{display:block;width:100%}
+ .tab thead{display:none}
+ .tab tr{border-bottom:1px solid var(--ink);padding:14px 0}
+ .tab td{border:0;padding:3px 0}
+ .tab td:first-child{width:100%;font-weight:600}
+}
+.fiche .pied{margin-top:48px;border-top:1px solid var(--rule);padding-top:20px;max-width:46em}
+hr.fin{border:0;margin:0}
+.en-wait .rev{margin-bottom:18px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="name" href="../index.html" data-int="../index.html">Rolland Mélet<span class="cur">_</span></a>
+<nav aria-label="Navigation"><a href="../index.html" data-int="../index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a><a href="../methode.html" data-int="../methode.html"><span lang="fr">Méthode IA</span><span lang="en">AI method</span></a><a href="../veille.html" data-int="../veille.html" aria-current=page><span lang="fr">Veille</span><span lang="en">Watch</span></a><a href="#contact">Contact</a></nav>
+<div class="langs" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main><article class="fiche"><div class="wrap"><div class="col">
+<div lang="fr">
+<p class="label">Fiche de lecture · Veille DPP CPR</p>
+<h1>Publier un DPP vérifiable sans livrer ses secrets</h1>
+<p class="lead">Fiche de lecture : l'accès du registre DPP aux données restreintes et aux secrets d'affaires</p>
+<p class="intro">Cet article s'adresse à ceux qui veulent aller au fond du sujet : responsables réglementaires et juristes des industriels, équipes informatiques, prestataires de services DPP, experts de la normalisation et des autorités. Il entre dans le détail des textes et des mécanismes techniques.</p>
+<p class="by">Rolland Mélet, RoRworld · 18 décembre 2026 · Version française</p>
+<!-- VISUEL entete --><!-- chemin prévu : assets/analyses/2026-12-dpp/entete.svg, et entete-og.png pour Open Graph -->
+<p class="sm">Mode d'emploi : les citations ci-dessous proviennent de plusieurs textes. Elles sont repérées par leur couleur :</p>
+<ul class="legende"><li><span class="src-reg">■</span> <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778" target="_blank" rel="noopener">Règlement d'exécution (UE) 2026/1778 (registre des DPP)</a></li><li><span class="src-cpr">■</span> <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110" target="_blank" rel="noopener">Règlement (UE) 2024/3110 (Règlement Produits de Construction, CPR)</a></li><li><span class="src-sec">■</span> <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016L0943" target="_blank" rel="noopener">Directive (UE) 2016/943 (protection des secrets d'affaires)</a></li></ul>
+<p class="sm"><strong>Note de lecture.</strong> Pour faciliter la compréhension, cette fiche dit « fabricant ». Quand vous lisez « fabricant », lisez « opérateur économique », au sens des règlements cités.</p>
+<aside class="enc resume"><p><strong>En une phrase.</strong> Pour la construction, la Commission envisage que l'enregistrement du DPP vaille signature de la déclaration des performances. Or, pour vérifier une signature, il faut toutes les données qu'elle couvre, <span class="src-sec">secrets d'affaires</span> compris. Des empreintes salées permettraient de tout signer sans rien dévoiler, mais les textes actuels ne le prévoient pas encore.</p></aside>
+<h2 id="le-contexte">Le contexte</h2>
+<p>Le 4 décembre 2026, la Commission européenne a tenu à Bruxelles l'atelier <a href="https://single-market-economy.ec.europa.eu/events/digital-product-passport-under-cpr-concept-reality-2026-12-04_en" target="_blank" rel="noopener">« Digital Product Passport under the CPR: from concept to reality »</a>. Oscar Nieto (DG GROW, unité Construction) y a présenté les premières idées de l'acte délégué. Il a annoncé que l'enregistrement du DPP dans le registre vaudrait signature de la déclaration des performances et de conformité (DoPC). Le registre vérifie les données et pose un « proof seal ». La DoPC est alors « considered signed ». Il a précisé que ce point reste à discuter sur le plan juridique.</p>
+<!-- CITATION-NIETO -->
+<figure class="citation todo-box">
+<p class="rev">À compléter avant mise en ligne</p>
+<blockquote><p>[Citation exacte d'Oscar Nieto à insérer]</p></blockquote>
+<p class="sm">Webcast du 4 décembre 2026, vers 11:20:16 à 11:21:40 : mot pour mot en anglais, puis traduction. Ajouter la capture de la diapositive (pas une image d'Oscar Nieto).</p>
+<div class="slide-slot" role="img" aria-label="Emplacement de la capture de la diapositive">Capture de la diapositive à insérer</div>
+</figure>
+<p>Cette annonce m'a fait m'interroger. Une signature, c'est une promesse : n'importe qui doit pouvoir la vérifier. Alors, que vérifie exactement le registre ? Et que voit-il au passage ? Et surtout, que doit publier l'industriel dans son DPP pour que toute personne qui en a besoin puisse vérifier cette signature ? Car un DPP ne contient pas que des données publiques. Il porte aussi des données restreintes, par exemple dans la documentation technique, et certaines sont des <span class="src-sec">secrets d'affaires</span> du fabricant. Publier de quoi vérifier, sans livrer ces secrets : c'est tout l'enjeu. Cette fiche suit un passeport pas à pas, du fabricant jusqu'au registre, pour le découvrir.</p>
+<h2 id="1-enregistrer-prouve">1. Enregistrer, prouver, vérifier : comment ça marche</h2>
+<p>Le registre existe déjà. Ses règles sont fixées par le <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778" target="_blank" rel="noopener">règlement d'exécution 2026/1778</a></span>, valable pour tous les secteurs, construction comprise. Suivons un passeport : comment on l'enregistre, comment on vérifie sa preuve, ce que cela implique, puis comment protéger les secrets tout en signant.</p>
+<h3>1.1 Ce qui se passe quand on enregistre</h3>
+<!-- VISUEL s11 --><!-- chemin prévu : assets/analyses/2026-12-dpp/s11.svg -->
+<div class="cases" style="--n:4"><div class="case-i neutre"><p class="cl">Temps 1</p><h3>Demande</h3><p class="">Le fabricant, ou son prestataire DPP, demande l'enregistrement. Pour la construction, la Commission prévoit un prestataire obligatoire (Oscar Nieto, atelier du 04/12, webcast 11:12).</p></div><div class="case-i alerte"><p class="cl">Temps 2</p><h3>Lecture complète</h3><p class="">La Commission « consulte le contenu » du DPP et confirme automatiquement 5 points : sémantique, cohérence, granularité, code de marchandise, lien vers la sauvegarde. <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_8" target="_blank" rel="noopener">Art. 8(7)</a></span></p></div><div class="case-i neutre"><p class="cl">Temps 3</p><h3>Stockage minimal</h3><p class="">Le registre garde les identifiants, le code de marchandise, la référence au prestataire (« le cas échéant ») et les éléments de preuve : qui, quand, et l'intégrité du DPP. <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_8" target="_blank" rel="noopener">Art. 8(9)</a></span></p></div><div class="case-i neutre"><p class="cl">Temps 4</p><h3>Preuve</h3><p class="">Le fabricant peut ensuite générer, à tout moment, une preuve d'enregistrement et la télécharger. <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">Art. 9(1)</a></span></p></div></div>
+<p>La preuve est un document électronique sécurisé. Elle contient au moins quatre éléments <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(2))</a></span> :</p>
+<div class="cases" style="--n:4"><div class="case-i neutre"><p class="cl">Élément 1</p><h3>Quel produit</h3><p class="">L'identifiant unique du produit et, le cas échéant, son code de marchandise.</p></div><div class="case-i neutre"><p class="cl">Élément 2</p><h3>Qui</h3><p class="">Le nom et l'identité de l'opérateur économique vérifié.</p></div><div class="case-i neutre"><p class="cl">Élément 3</p><h3>Quand</h3><p class="">La date et l'heure de l'enregistrement, validées par un horodatage électronique de la Commission.</p></div><div class="case-i alerte"><p class="cl">Élément 4</p><h3>Quoi</h3><p class="">Une empreinte de la version du DPP.</p></div></div>
+<p>Le tout est garanti par un cachet électronique qualifié (<a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_3" target="_blank" rel="noopener">eIDAS, art. 3, point 27</a>), qui repose sur un certificat qualifié conforme à l'<a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_38" target="_blank" rel="noopener">art. 38</a> <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(3))</a></span>. Une fois généré, ce document reste téléchargeable dans le registre pendant 90 jours. Passé ce délai, l'opérateur peut en générer un nouveau à tout moment. L'enregistrement, lui, ne s'arrête pas au bout de 90 jours <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(4))</a></span>.</p>
+<h3>1.2 Comment on utilise la preuve pour vérifier la signature</h3>
+<!-- VISUEL s12a --><!-- chemin prévu : assets/analyses/2026-12-dpp/s12a.svg -->
+<p>Dans le règlement 2026/1778, la preuve « sert à démontrer, y compris auprès de tiers, que l'obligation d'enregistrement [...] a été remplie » <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(2))</a></span>. Rien de plus.</p>
+<p>Pour la construction, la Commission veut aller plus loin. Selon Oscar Nieto (atelier du 04/12), l'enregistrement tiendrait lieu de signature de la déclaration des performances et de conformité (DoPC), et marquerait la mise sur le marché. Toute personne qui scanne le QR code du produit verrait la preuve, à la place d'une signature manuscrite.</p>
+<p><strong>Un exemple.</strong> Un fabricant déclare dans son DPP que son produit est fabriqué à Munich. Une fois enregistrée, cette déclaration est figée et lui est opposable. S'il la change, il enregistre une nouvelle version, et le registre garde la trace des versions <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_10" target="_blank" rel="noopener">(art. 10(2))</a></span>. Si une autorité découvre que le produit vient en fait de Shenzhen, la déclaration signée sert de preuve contre lui. Et s'il a repris de bonne foi l'information d'un fournisseur, il peut, selon les cas, se retourner contre lui : la responsabilité se transmet en cascade.</p>
+<p><strong>Techniquement, la cascade passe par l'encapsulation.</strong> Le fournisseur signe lui-même sa donnée, par exemple sous forme d'attestation vérifiable (<a href="https://www.w3.org/TR/vc-data-model-2.0/" target="_blank" rel="noopener">W3C Verifiable Credentials 2.0</a>). Le fabricant la reprend telle quelle dans son DPP, avec la signature du fournisseur, ou y renvoie par un lien et son empreinte. L'empreinte scellée par le registre couvre alors cette attestation. Celui qui vérifie peut contrôler les deux niveaux : le fabricant a bien déclaré cela à cette date, et le fournisseur a bien signé cette donnée. Si elle est fausse, on sait qui l'a émise. Selon la présentation d'Oscar Nieto (atelier du 04/12), le DPP construction ne prévoit ce renvoi que pour les pièces clés : le DPP du produit final contient un lien vers le DPP de la pièce clé. Pour les autres données des fournisseurs, rien n'est encore organisé.</p>
+<aside class="enc attention"><p><strong>Stable ne veut pas dire exact.</strong> La signature prouve deux choses : la donnée n'a pas changé depuis l'enregistrement, et elle engage le fabricant. Elle ne prouve pas que la donnée est exacte. L'exactitude relève d'autres contrôles : l'organisme notifié, quand le système d'évaluation l'exige, et sinon la surveillance du marché, a posteriori.</p></aside>
+<p>Une telle signature se vérifie par un mécanisme connu et normalisé, par exemple dans le modèle <a href="https://www.w3.org/TR/vc-data-model-2.0/" target="_blank" rel="noopener">W3C Verifiable Credentials 2.0</a> et dans la <a href="https://www.rfc-editor.org/rfc/rfc7515" target="_blank" rel="noopener">RFC 7515 (JSON Web Signature)</a> de l'IETF. Seul le signataire peut produire la signature. Les autres refont le calcul, en trois gestes :</p>
+<!-- VISUEL s12b --><!-- chemin prévu : assets/analyses/2026-12-dpp/s12b.svg -->
+<div class="cases" style="--n:3"><div class="case-i neutre"><p class="cl">Geste 1</p><h3>Contrôler le cachet</h3><p class="">Le cachet qualifié se contrôle avec les listes de confiance européennes. Il garantit que la preuve vient bien du registre et n'a pas été modifiée.</p></div><div class="case-i alerte"><p class="cl">Geste 2</p><h3>Recalculer l'empreinte</h3><p class="">On récupère la version du DPP chez le prestataire et on recalcule son empreinte à partir de toutes les données visibles publiquement. On la compare à celle de la preuve. Si elles sont identiques, le DPP n'a pas changé depuis l'enregistrement. Cela ne marche que si l'empreinte ne couvre rien d'autre que ce qui est visible (voir 1.3).</p></div><div class="case-i neutre"><p class="cl">Geste 3</p><h3>Lire qui et quand</h3><p class="">La preuve dit quel fabricant a déclaré, et à quelle heure. C'est ce qui remplacerait sa signature.</p></div></div>
+<p><strong>Qui vérifie ?</strong> N'importe qui : un client, un intermédiaire, un recycleur, une autorité. On pourrait confier le calcul au prestataire DPP et ne renvoyer qu'une alerte. Mais le prestataire est payé par le fabricant. Tout le principe d'une signature, c'est que chacun puisse refaire le calcul lui-même, sans faire confiance à personne.</p>
+<aside class="enc attention"><p><strong>Attention : dans ce modèle, ce n'est pas le fabricant qui signe.</strong> C'est le registre qui scelle la preuve, avec le cachet de la Commission. L'identité du fabricant figure dans la preuve, et c'est elle qui remplace sa signature.</p></aside>
+<p>Reste une question pratique. Le registre ne publie pas la preuve : c'est le fabricant qui la génère et la télécharge <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(1) et 9(4))</a></span>. Si elle doit servir de signature visible au scan du QR code, qui l'affiche, et où ? Dans le DPP chez le prestataire, ou directement depuis le registre ? L'acte délégué devra le dire.</p>
+<h3>1.3 Les conséquences</h3>
+<!-- VISUEL s13 --><!-- chemin prévu : assets/analyses/2026-12-dpp/s13.svg -->
+<p>Jusqu'ici, tout semble simple. Mais comme bien souvent, le diable se cache dans les détails : le problème apparaît quand on regarde ce que couvre l'empreinte.</p>
+<p>Tout se joue au geste 2. <strong>Pour recalculer une empreinte, il faut disposer de la totalité des données qu'elle couvre.</strong> La signature se vérifie en bloc : il faut tous les éléments signés, en clair ou sous forme d'empreinte salée. Or le règlement parle d'« une empreinte de la version du passeport numérique de produit pour laquelle la preuve est générée » <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(2)(e))</a></span>. Il ne distingue pas la partie publique de la partie restreinte. Lue telle quelle, l'empreinte couvre donc toute la version du DPP, <span class="src-sec">secrets d'affaires</span> compris.</p>
+<p>Trois conséquences en découlent :</p>
+<ul><li><strong>Vérifier la signature en entier suppose d'accéder aux secrets.</strong> Sans les données restreintes, le public ne peut pas refaire le calcul. Seules les autorités habilitées le pourraient.</li><li><strong>Le registre, lui, voit tout.</strong> Au temps 2, il lit le DPP complet, secrets compris. Thierry Berset (Construction Products Europe) l'a souligné lors du même atelier : un registre central est un point de risque central (webcast, 11:47). Une faille exposerait les données confidentielles de tous les fabricants.</li><li><strong>La preuve doit tenir dans la durée.</strong> Si elle tient lieu de signature de la DoPC (déclaration des performances et de conformité), elle doit rester vérifiable aussi longtemps que le DPP, soit jusqu'à 25 ans après la mise sur le marché du dernier produit du type. Or le cachet repose sur un certificat qui expirera un jour. Dans quinze ans, comment vérifiera-t-on encore la preuve d'aujourd'hui ?</li></ul>
+<h3>1.4 Comment signer aussi le restreint, sans le montrer ?</h3>
+<!-- VISUEL s14 --><!-- chemin prévu : assets/analyses/2026-12-dpp/s14.svg -->
+<p><strong>Faut-il alors ne signer que la partie publique ? Non.</strong></p>
+<p>Dans ce cas, rien ne garantirait que les données restreintes restent celles déclarées le jour de l'enregistrement. Or ce sont justement celles dont l'autorité de surveillance du marché a besoin intactes.</p>
+<p>La signature doit donc couvrir aussi le restreint, pour le figer dans le temps.</p>
+<p>Un mécanisme simple le permet, sans rien montrer :</p>
+<div class="cases" style="--n:3"><div class="case-i neutre"><p class="cl">Temps 1</p><h3>Saler et empreinter</h3><p class="">Le fabricant calcule l'empreinte de chaque donnée restreinte, après y avoir collé un « sel ».</p><p class="sm"><small>Un sel est une petite valeur tirée au hasard. Sans sel, on pourrait deviner une donnée simple (un taux de 12 %, par exemple) en essayant toutes les valeurs.</small></p></div><div class="case-i neutre"><p class="cl">Temps 2</p><h3>Une seule empreinte scellée</h3><p class="">L'empreinte scellée par le registre couvre tout.</p><p class="sm"><small>Les données publiques et les empreintes des données restreintes. Le registre et le public ne voient que des empreintes, jamais les secrets.</small></p></div><div class="case-i neutre"><p class="cl">Temps 3</p><h3>Contrôler</h3><p class="">Le fabricant garde chaque donnée restreinte avec son sel, ou les confie à son prestataire DPP s'il lui fait confiance. Lors d'un contrôle, l'autorité reçoit la donnée et son sel. Elle recalcule l'empreinte et la compare à celle qui est scellée. Si elles sont identiques, rien n'a bougé depuis l'enregistrement.</p><p class="sm"><small>Le sel n'est jamais publié. Un tiers n'en a pas besoin : il vérifie l'ensemble avec les données publiques et les empreintes publiées.</small></p></div></div>
+<p>Pourquoi une empreinte plutôt que du chiffrement ? Des données chiffrées restent stockées quelque part. Si une clé fuit, ou si le chiffrement est cassé dans quinze ans, tout sort. Une empreinte, elle, ne révèle rien. Ce mécanisme est normalisé par la <a href="https://www.rfc-editor.org/rfc/rfc9901" target="_blank" rel="noopener">RFC 9901 (Selective Disclosure for JSON Web Tokens)</a> de l'IETF.</p>
+<p><strong>Pourquoi pas deux signatures,</strong> une pour le public et une pour le restreint ? Ce serait plus lourd à gérer pour tout le monde, et le registre ne délivre qu'une seule preuve par version de DPP.</p>
+<p><strong>Ce mécanisme est une proposition.</strong> Aujourd'hui, le registre lit tout le DPP pour en contrôler la cohérence <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_8" target="_blank" rel="noopener">(art. 8(7))</a></span>. Avec ce mécanisme, il ne verrait plus le restreint. L'acte délégué pourrait donc confier ce contrôle à un tiers, par exemple au prestataire. Le CPR lui en donne le pouvoir <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_75" target="_blank" rel="noopener">(art. 75(2)(h))</a></span>.</p>
+<aside class="enc conclusion"><p><strong>Réponse à la question du départ.</strong> Pour qu'on puisse vérifier sa signature sans livrer ses secrets, le fabricant publie ses données publiques et l'empreinte salée de chacune de ses données restreintes.</p></aside>
+<h2 id="2-ce-que-disent-les">2. Ce que disent les textes, et ce qui manque</h2>
+<p>Une fois le mécanisme compris, regardons comment il s'articule avec les textes en vigueur. Quatre points restent ouverts. Ce ne sont pas des erreurs, mais des questions que les textes ne tranchent pas encore. L'acte délégué du CPR, en préparation, pourrait y répondre.</p>
+<h3>2.1 La signature : sur quelle base juridique ?</h3>
+<div class="cases" style="--n:2"><div class="case-i neutre"><p class="cl">Ce que dit le texte</p><p class="">Le CPR prévoit que la DoPC soit signée <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110" target="_blank" rel="noopener">(annexe V)</a></span>. Le règlement 2026/1778 fait de la preuve un moyen de démontrer que l'obligation d'enregistrement est remplie <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(2))</a></span>, rien de plus.</p></div><div class="case-i alerte"><p class="cl">Ce qui manque</p><p class="">Aucun des textes lus ne dit que l'enregistrement vaut signature de la DoPC. Oscar Nieto l'a annoncé le 04/12, en précisant que le point restait à discuter sur le plan juridique. Un texte devra le prévoir.</p></div></div>
+<h3>2.2 La lecture : que voit le registre ?</h3>
+<div class="cases" style="--n:2"><div class="case-i neutre"><p class="cl">Ce que dit le texte</p><p class="">Le registre « consulte le contenu » du DPP pour le vérifier <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_8" target="_blank" rel="noopener">(art. 8(7))</a></span>, sans distinguer données publiques et restreintes. De son côté, le CPR exige que les secrets commerciaux soient protégés (le CPR dit « secrets commerciaux », la directive 2016/943 dit « secrets d'affaires » : c'est la même chose) <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_78" target="_blank" rel="noopener">(art. 78(g))</a></span>.</p></div><div class="case-i alerte"><p class="cl">Ce qui manque</p><p class="">Aucun des textes lus ne dit comment concilier les deux : le registre doit-il lire aussi les secrets d'affaires ?</p></div></div>
+<h3>2.3 L'empreinte : que couvre-t-elle ?</h3>
+<div class="cases" style="--n:2"><div class="case-i neutre"><p class="cl">Ce que dit le texte</p><p class="">La preuve contient « une empreinte de la version du passeport » <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(2)(e))</a></span>.</p></div><div class="case-i alerte"><p class="cl">Ce qui manque</p><p class="">Le texte ne distingue pas public et restreint : lue telle quelle, l'empreinte couvre tout (voir 1.3). Mais il ne dit pas sous quelle forme le restreint y entre : en clair, ou en empreintes salées (voir 1.4). C'est ce choix qui décide si un tiers peut vérifier sans voir les secrets.</p></div></div>
+<h3>2.4 La durée : combien de temps la preuve reste-t-elle vérifiable ?</h3>
+<!-- VISUEL s24 --><!-- chemin prévu : assets/analyses/2026-12-dpp/s24.svg -->
+<div class="cases" style="--n:2"><div class="case-i neutre"><p class="cl">Ce que dit le texte</p><p class="">Le document de preuve reste téléchargeable 90 jours <span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">(art. 9(4))</a></span>. Le CPR exige que le système reste accessible 25 ans après la mise sur le marché du dernier produit du type, et que l'opérateur économique mette le DPP à disposition au moins 10 ans <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_75" target="_blank" rel="noopener">(art. 75(2)(i))</a></span>. La Commission envisage 10 ans à la charge du fabricant, puis 15 ans en lecture seule (Oscar Nieto, atelier du 04/12).</p></div><div class="case-i alerte"><p class="cl">Ce qui manque</p><p class="">Aucun des textes lus ne dit comment la preuve reste vérifiable pendant toute cette durée, alors que le certificat du cachet expirera un jour (voir 1.3).</p></div></div>
+<details class="rep"><summary>Pour comprendre : pourquoi le certificat du cachet expire-t-il ?</summary><p>Le cachet repose sur une clé liée à une identité, ici celle de la Commission. Plus une clé sert longtemps, plus le risque grandit qu'elle soit volée ou cassée. Les algorithmes vieillissent aussi : ce qui est solide aujourd'hui ne le sera peut-être plus dans quinze ans. On fixe donc une date de fin, et on renouvelle. C'est voulu, ce n'est pas un défaut.</p><p><strong>Qui fixe cette date ?</strong> Le prestataire de confiance qualifié qui émet le certificat. Le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018" target="_blank" rel="noopener">règlement eIDAS</a> impose seulement que le certificat indique le début et la fin de sa validité (<a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#anx_III" target="_blank" rel="noopener">annexe III</a>). Il ne fixe pas de durée. Celle-ci dépend du prestataire qui émet le certificat.</p><p><strong>Et après ?</strong> Un cachet posé quand le certificat était valide le reste, à condition de pouvoir le prouver plus tard. C'est le rôle des services qualifiés de conservation prévus par eIDAS (art. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_34" target="_blank" rel="noopener">34</a> et <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_40" target="_blank" rel="noopener">40</a>). Avant chaque expiration, ils ajoutent un nouvel horodatage qualifié qui atteste que tout était valide à cette date (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1946/oj/fra" target="_blank" rel="noopener">règlement d'exécution 2025/1946</a>, normes ETSI de l'annexe A.2). Le prestataire de services DPP qui garde la copie de sauvegarde du passeport est bien placé pour tenir ce rôle (voir 1.3).</p></details>
+<h3>2.5 Qui peut combler ces trous ?</h3>
+<p>Le CPR laisse la main à l'acte délégué. Pour la construction, il peut fixer des règles « plus détaillées ou différentes » de celles de l'ESPR sur le registre <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_75" target="_blank" rel="noopener">(art. 75(2)(h)</a></span> et <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_79" target="_blank" rel="noopener">79(2))</a></span>, sans modifier le règlement 2026/1778.</p>
+<p>Il doit aussi organiser les droits d'accès en protégeant les informations commerciales sensibles <span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_75" target="_blank" rel="noopener">(art. 75(2)(c))</a></span>.</p>
+<p>Cette fiche ne préjuge pas des choix de la Commission. Elle signale des questions, sans préjuger des réponses.</p>
+<h2 id="annexe" class="annexe">Annexe : les textes de référence</h2>
+<p>Les textes cités dans la fiche, pour aller plus loin. Les couleurs suivent la légende du début.</p>
+<h3>A.1 Les règlements et la directive</h3>
+<div class="tab"><table><thead><tr><th>Article</th><th>Ce qu'il dit</th></tr></thead><tbody><tr><td data-l="Article"><span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_8" target="_blank" rel="noopener">2026/1778 art. 8(7)</a></span><small class="int">Enregistrement d'un passeport numérique de produit</small></td><td data-l="Ce qu&#x27;il dit">Consultation du contenu, sans distinguer données publiques et restreintes.</td></tr><tr><td data-l="Article"><span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_8" target="_blank" rel="noopener">2026/1778 art. 8(9)</a></span><small class="int">Enregistrement d'un passeport numérique de produit</small></td><td data-l="Ce qu&#x27;il dit">Ce que le registre garde : identifiants, code de marchandise, référence au prestataire, et les éléments de preuve (qui, quand, intégrité du DPP).</td></tr><tr><td data-l="Article"><span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_9" target="_blank" rel="noopener">2026/1778 art. 9</a></span><small class="int">Preuve d'enregistrement</small></td><td data-l="Ce qu&#x27;il dit">(1) Le fabricant génère la preuve à tout moment. (2) Elle démontre, y compris auprès de tiers, que l'obligation d'enregistrement est remplie ; elle contient l'identifiant du produit, le code de marchandise, l'identité de l'opérateur vérifié, la date et l'heure horodatées, et « une empreinte de la version du passeport numérique de produit ». (3) Elle est garantie par un cachet électronique qualifié. (4) Le document reste téléchargeable 90 jours.</td></tr><tr><td data-l="Article"><span class="src-reg"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_10" target="_blank" rel="noopener">2026/1778 art. 10(3)</a></span><small class="int">Gestion des données d'enregistrement</small></td><td data-l="Ce qu&#x27;il dit">Données d'enregistrement supprimées après 10 ans <em>si</em> le droit de l'Union ne fixe pas de durée. Sinon, durée alignée sur celle du DPP.</td></tr><tr><td data-l="Article"><span class="src-reg">2026/1778 art. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_14" target="_blank" rel="noopener">14</a>, <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_16" target="_blank" rel="noopener">16</a>, <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1778#art_21" target="_blank" rel="noopener">21(3)</a></span></td><td data-l="Ce qu&#x27;il dit">Fichiers journaux, sécurité des systèmes d'information, transmission limitée aux autorités (surveillance du marché, consommateurs, douane).</td></tr><tr><td data-l="Article"><span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_75" target="_blank" rel="noopener">CPR art. 75(2)(c)</a></span><small class="int">Système de passeport numérique des produits de construction</small></td><td data-l="Ce qu&#x27;il dit">L'acte délégué décide qui accède à quoi, en protégeant la propriété intellectuelle et les informations commerciales sensibles.</td></tr><tr><td data-l="Article"><span class="src-cpr">CPR art. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_75" target="_blank" rel="noopener">75(2)(h)</a> et <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_79" target="_blank" rel="noopener">79(2)</a></span></td><td data-l="Ce qu&#x27;il dit">L'acte délégué peut fixer des règles « plus détaillées ou différentes » de l'ESPR pour le registre.</td></tr><tr><td data-l="Article"><span class="src-cpr"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32024R3110#art_78" target="_blank" rel="noopener">CPR art. 78(g)</a></span><small class="int">Conception technique et fonctionnement du passeport numérique de produit</small></td><td data-l="Ce qu&#x27;il dit">« La protection des informations qui constituent des secrets commerciaux [...] est assurée. »</td></tr><tr><td data-l="Article"><span class="src-sec"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32016L0943" target="_blank" rel="noopener">Directive 2016/943 art. 2(1)</a></span></td><td data-l="Ce qu&#x27;il dit">Secret d'affaires = trois conditions cumulées : secret, valeur commerciale du fait du secret, mesures de protection raisonnables.</td></tr><tr><td data-l="Article"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_38" target="_blank" rel="noopener">Règlement eIDAS (UE) 910/2014, art. 38</a></td><td data-l="Ce qu&#x27;il dit">Certificats qualifiés de cachet électronique, auxquels renvoie l'art. 9(3) du règlement 2026/1778.</td></tr><tr><td data-l="Article">Règlement eIDAS, art. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_34" target="_blank" rel="noopener">34</a> et <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_40" target="_blank" rel="noopener">40</a></td><td data-l="Ce qu&#x27;il dit">Service qualifié de conservation des signatures (art. 34), appliqué aussi aux cachets (art. 40). Base du ré-horodatage à long terme.</td></tr><tr><td data-l="Article"><a href="https://eur-lex.europa.eu/eli/reg_impl/2025/1946/oj/fra" target="_blank" rel="noopener">Règlement d'exécution (UE) 2025/1946 de la Commission du 29 septembre 2025</a></td><td data-l="Ce qu&#x27;il dit">Modalités d'application d'eIDAS pour les services de préservation qualifiés des signatures électroniques qualifiées et des cachets électroniques qualifiés.</td></tr></tbody></table></div>
+<h3>A.2 Les normes techniques</h3>
+<div class="tab"><table><thead><tr><th>Référence</th><th>Ce qu'elle apporte à la fiche</th></tr></thead><tbody><tr><td data-l="Référence"><a href="https://www.w3.org/TR/vc-data-model-2.0/" target="_blank" rel="noopener">W3C Verifiable Credentials Data Model 2.0</a></td><td data-l="Ce qu&#x27;elle apporte à la fiche">Modèle d'attestation numérique signée et vérifiable par un tiers (1.2).</td></tr><tr><td data-l="Référence"><a href="https://www.rfc-editor.org/rfc/rfc7515" target="_blank" rel="noopener">IETF RFC 7515, JSON Web Signature (JWS)</a></td><td data-l="Ce qu&#x27;elle apporte à la fiche">Signature d'un contenu JSON et sa vérification (1.2).</td></tr><tr><td data-l="Référence"><a href="https://www.rfc-editor.org/rfc/rfc9901" target="_blank" rel="noopener">IETF RFC 9901, Selective Disclosure for JSON Web Tokens (SD-JWT)</a></td><td data-l="Ce qu&#x27;elle apporte à la fiche">Empreintes salées : on signe tout, on ne dévoile qu'une partie, et chaque donnée cachée reste vérifiable (1.4).</td></tr><tr><td data-l="Référence"><a href="https://www.etsi.org/deliver/etsi_ts/119100_119199/11918201/01.02.01_60/ts_11918201v010201p.pdf" target="_blank" rel="noopener">ETSI TS 119 182-1, JAdES</a></td><td data-l="Ce qu&#x27;elle apporte à la fiche">Signature avancée au format JSON, avec un niveau d'archivage à long terme (B-LTA) par horodatages successifs (1.3, durée de la preuve).</td></tr><tr><td data-l="Référence"><a href="https://www.etsi.org/deliver/etsi_ts/119500_119599/119511/01.01.01_60/ts_119511v010101p.pdf" target="_blank" rel="noopener">ETSI TS 119 511 V1.1.1 (2019-06), version imposée par le règlement d'exécution 2025/1946</a></td><td data-l="Ce qu&#x27;elle apporte à la fiche">Exigences pour les prestataires de conservation à long terme des signatures (1.3, piste du prestataire de sauvegarde).</td></tr></tbody></table></div>
+<hr class="fin">
+<p class="sm pied">Sources : textes publiés au Journal officiel de l'UE (liens EUR-Lex dans l'annexe) et webcast public de l'atelier de la Commission du 4 décembre 2026. Cette fiche est une lecture personnelle des textes publics. Elle ne préjuge pas des choix de la Commission.</p>
+</div>
+<div lang="en" class="en-wait">
+<p class="label">Reading note · DPP CPR watch</p>
+<h1>A verifiable DPP without giving up trade secrets</h1>
+<p class="rev">Available in French only for now</p>
+<p class="lead">This analysis is not translated yet. Switch to FR to read it.</p>
+</div>
+</div></div></article></main>
+<footer id="contact"><div class="wrap">
+<img class="logo" src="../assets/logo-sombre.svg" alt="[ЯoR]world_" width="190" height="55">
+<p class="c">Contact : <a href="mailto:rolland.melet@rorworld.eu">rolland.melet@rorworld.eu</a></p>
+RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 79 801138025<br>
+<span lang="fr">Siège : 201 chemin de Cambeferris, 83780 Flayosc · Directeur de la publication : Rolland Mélet<br>Hébergement : GitHub Pages, GitHub Inc. · Aucun cookie, aucune mesure d'audience</span><span lang="en">Registered office: 201 chemin de Cambeferris, 83780 Flayosc, France · Publisher: Rolland Mélet<br>Hosting: GitHub Pages, GitHub Inc. · No cookies, no analytics</span>
+
+</div></footer>
+<script>
+(function(){
+ var d=document.documentElement;
+ var titres={"fr":"Publier un DPP vérifiable sans livrer ses secrets, Rolland Mélet, RoRworld","en":"A verifiable DPP without giving up trade secrets, Rolland Mélet, RoRworld"};
+ function lier(l){
+  document.querySelectorAll('a[data-int]').forEach(function(a){
+   var u=a.getAttribute('data-int');var h=u.indexOf('#');
+   a.href=d.dataset.choix?(h<0?u+'?lang='+l:u.slice(0,h)+'?lang='+l+u.slice(h)):u;});
+ }
+ function poser(l){
+  d.dataset.lang=l;d.lang=l;document.title=titres[l];
+  document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
+  lier(l);
+ }
+ document.querySelectorAll('.langs button').forEach(function(b){
+  b.addEventListener('click',function(){
+   d.dataset.choix='1';poser(b.dataset.set);
+   try{var u=new URL(location.href);u.searchParams.set('lang',b.dataset.set);history.replaceState(null,'',u)}catch(e){}
+  });
+ });
+ poser(d.dataset.lang);
+})();
+</script>
+</body></html>
