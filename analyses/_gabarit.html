@@ -1,0 +1,209 @@
+<!doctype html><html lang="fr" data-lang="fr"><head>
+<!-- Pour l'ouvrier suivant : la page FR pointe vers EUR-Lex en français (langue FR dans l'URL, suffixe fra pour les liens eli). La future page anglaise devra pointer vers EUR-Lex en anglais (langue EN, suffixe eng). --><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23110E08%27/%3E%3Crect x=%273%27 y=%2711%27 width=%2710%27 height=%272%27 fill=%27%2339FF14%27/%3E%3C/svg%3E">
+
+<script>
+(function(){
+ var d=document.documentElement,q=null;
+ try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+ var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+ var l=(q==='fr'||q==='en')?q:(/^fr\b/i.test(nav)?'fr':'en');
+ d.dataset.lang=l;d.lang=l;d.dataset.choix=q?'1':'';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<title>TITRE, Rolland Mélet, RoRworld</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="CHAPEAU en une phrase.">
+<link rel="canonical" href="https://rorworld.eu/analyses/AAAA-MM-slug.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Rolland Mélet, RoRworld"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="TITRE"><meta property="og:description" content="CHAPEAU en une phrase.">
+<meta property="og:image" content="https://rorworld.eu/assets/analyses/AAAA-MM-slug/entete-og.png"><meta property="og:url" content="https://rorworld.eu/analyses/AAAA-MM-slug.html">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="TITRE"><meta name="twitter:description" content="CHAPEAU en une phrase."><meta name="twitter:image" content="https://rorworld.eu/assets/analyses/AAAA-MM-slug/entete-og.png">
+<style>
+:root{--night:#110E08;--night-2:#1C1812;--on-night:#F2F2F2;--on-night-soft:#BFBFBF;--line-night:#35322D;
+--paper:#F2F2F2;--ink:#110E08;--ink-soft:#5C5953;--rule:#BFBFBF;--green:#39FF14;--green-ink:#1F6F0D;--neon:#39FF14;--flag:#A8492A;
+--sans:"DM Mono",ui-monospace,Menlo,monospace;--mono:"DM Mono",ui-monospace,Menlo,monospace;--serif:"DM Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}strong,b,th{font-weight:500}html,body{margin:0}
+html{scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:root[data-lang="fr"] [lang="en"],:root[data-lang="en"] [lang="fr"]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+.mock{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#35322D;color:var(--on-night);padding:7px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:50;background:var(--night);color:var(--on-night);border-bottom:1px solid #35322D}
+@media(max-width:700px){html{scroll-padding-top:104px}}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.name{font:500 15px var(--mono);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.cur{color:var(--neon)}
+@media(prefers-reduced-motion:no-preference){.cur{animation:blink 1s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+nav{display:flex;gap:20px;margin-left:auto;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--on-night-soft);padding:4px 0}
+nav a:hover{color:var(--green)}
+nav a[aria-current]{color:var(--on-night);border-bottom:1px solid var(--green)}
+.langs{display:flex;border:1px solid #35322D;border-radius:2px;font:500 12.5px var(--mono)}
+.langs button{all:unset;cursor:pointer;padding:6px 11px;color:var(--on-night-soft)}
+.langs button[aria-pressed="true"]{background:var(--green);color:var(--night)}
+.langs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:767px){nav{order:3;width:100%;margin-left:0;gap:16px;font-size:11.5px}.langs{margin-left:auto}}
+.label{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 16px}
+.label .n{margin-right:12px;opacity:.7}
+h1{font:500 clamp(28px,4.6vw,48px)/1.12 var(--sans);letter-spacing:-.01em;margin:0 0 32px;max-width:15em;text-wrap:balance}
+h2{font:500 clamp(22px,3vw,32px)/1.2 var(--sans);letter-spacing:-.01em;margin:0 0 20px;max-width:20em;text-wrap:balance}
+h3{font:500 19px/1.3 var(--sans);margin:0 0 6px}
+.intro{font:400 clamp(17px,1.6vw,19px)/1.65 var(--serif);color:var(--ink-soft);max-width:32em;margin:0 0 18px}
+p{margin:0 0 14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:500 15px/1.3 var(--sans);padding:13px 20px;border-radius:2px;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:46px}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+section.s{padding:112px 0}
+@media(max-width:767px){section.s{padding:72px 0}}
+.src{font:400 13px/1.5 var(--sans);color:var(--ink-soft);margin-top:24px}
+.rev{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flag);border:1px dashed var(--flag);padding:3px 8px;margin:0 0 18px}
+.night .rev{color:#D9774F;border-color:#D9774F}
+.flash .rev{color:var(--night);border-color:var(--night)}
+.todo{font:500 12px/1.55 var(--mono);letter-spacing:.04em;color:var(--ink-soft);border:1px dashed var(--rule);padding:14px 16px;max-width:40em;margin:24px 0 0}
+.flash .todo{color:var(--night);border-color:rgba(17,14,8,.45)}
+footer{background:var(--night);color:var(--on-night-soft);padding:72px 0 56px;font-size:13px;line-height:1.7}
+footer .logo{width:190px;height:auto;display:block;margin-bottom:24px}
+footer .c{font:500 15px var(--mono);color:var(--on-night);margin:0 0 28px}
+footer .c a{color:var(--green);text-decoration:none;border-bottom:1px solid currentColor}
+figure{margin:0}
+figcaption{font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft)}
+/* fiche de lecture */
+:root{--reg:#1F6F0D;--cpr:#A8492A;--sec:#35322D}
+.src-reg,.src-cpr,.src-sec{font-weight:500}
+.src-reg{color:var(--reg)}.src-cpr{color:var(--cpr)}.src-sec{color:var(--sec)}
+.src-reg a,.src-cpr a,.src-sec a{color:inherit;text-decoration-thickness:2px;text-underline-offset:2px}
+.src-sec{text-decoration:underline dotted 2px;text-underline-offset:3px}
+.src-sec a{text-decoration:underline solid 2px}
+.fiche{padding:64px 0 96px}
+@media(max-width:767px){.fiche{padding:40px 0 64px}}
+.fiche h1{font-size:clamp(26px,4.2vw,44px);max-width:16em;letter-spacing:-.01em}
+.fiche .lead{font:italic 400 clamp(18px,1.8vw,21px)/1.5 var(--serif);color:var(--ink-soft);max-width:34em;margin:0 0 14px}
+.fiche .by{font:500 13px var(--mono);letter-spacing:.06em;margin:0 0 36px}
+.fiche .col>p,.fiche .col>ul,.fiche .col>details,.fiche .col>h2,.fiche .col>h3{max-width:44em}
+.fiche h2{margin-top:72px;padding-top:28px;border-top:1px solid var(--ink)}
+.fiche h2.annexe{margin-top:88px}
+.fiche h3{font-size:21px;margin:44px 0 14px;max-width:34em}
+.fiche p{font-size:16px}
+.fiche ul{padding-left:1.2em;margin:0 0 18px}.fiche li{margin-bottom:10px}
+.fiche a{text-underline-offset:2px}
+.sm,.fiche small{font:italic 400 14.5px/1.55 var(--sans);color:var(--ink-soft)}
+p.sm{margin:0 0 12px}
+ul.legende{list-style:none;padding:0;border-top:1px solid var(--rule)}
+ul.legende li{padding:10px 0;border-bottom:1px solid var(--rule);margin:0;font-size:15.5px}
+ul.legende li span{font-size:20px;margin-right:8px;vertical-align:-2px}
+/* encadrés */
+.enc{margin:36px 0;padding:24px 26px;max-width:46em}
+.enc p{margin:0;max-width:none}
+.enc.resume{background:var(--night);color:var(--on-night);border-left:6px solid var(--neon);font:400 clamp(17px,1.7vw,20px)/1.6 var(--sans);padding:30px 30px}
+.enc.resume strong{color:var(--neon)}
+.enc.resume .src-sec{color:#fff;font-weight:500}
+.enc.conclusion{background:#fff;border:2px solid var(--green-ink);border-left-width:8px}
+.enc.conclusion p{font:500 clamp(18px,1.8vw,21px)/1.5 var(--sans)}
+.enc.conclusion strong{color:var(--green-ink)}
+.enc.attention{border:1px dashed var(--flag);border-left:4px solid var(--flag);background:transparent;padding:16px 20px}
+.enc.attention strong{color:var(--flag)}
+/* cases */
+.cases{display:grid;gap:16px;margin:28px 0 32px}
+@media(min-width:900px){.cases{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
+.case-i{background:#fff;border:1px solid var(--rule);border-top:2px solid var(--ink);padding:18px 18px 8px}
+.case-i.alerte{border-top:4px solid var(--flag);background:#FBF3EF}
+.case-i .cl{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);margin:0 0 6px}
+.case-i.alerte .cl{color:var(--flag)}
+.case-i h3{font-size:18px;margin:0 0 10px}
+.case-i p{font-size:15.5px;line-height:1.55;margin:0 0 10px}
+.case-i p.sm{font-size:13.5px;color:var(--ink-soft);margin-top:-2px}
+/* repliable */
+details.rep{border:1px solid var(--ink);background:#fff;margin:28px 0;padding:0}
+details.rep summary{cursor:pointer;font:500 17px/1.4 var(--sans);padding:16px 20px;list-style:none;display:flex;gap:12px;align-items:baseline}
+details.rep summary::-webkit-details-marker{display:none}
+details.rep summary::before{content:"+";font:500 20px var(--mono);color:var(--green-ink);width:16px;flex:none}
+details.rep[open] summary::before{content:"\2212"}
+details.rep[open] summary{border-bottom:1px solid var(--rule)}
+details.rep summary:focus-visible{outline:2px solid var(--night);outline-offset:-4px}
+details.rep p{padding:0 20px;font-size:16px;margin:14px 0}
+details.rep p:last-child{margin-bottom:0;padding-bottom:18px}
+/* citation à compléter */
+.todo-box{border:1px dashed var(--flag);padding:20px 22px;margin:28px 0;max-width:46em;background:#FBF3EF}
+.todo-box blockquote{margin:0 0 12px;border-left:4px solid var(--flag);padding:4px 0 4px 18px;font:italic 400 clamp(18px,2vw,22px)/1.5 var(--serif)}
+.todo-box blockquote p{margin:0}
+.slide-slot{border:1px dashed var(--ink-soft);aspect-ratio:16/9;max-width:520px;display:grid;place-items:center;text-align:center;font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft);padding:12px;background:#fff}
+/* tableaux */
+.tab{margin:24px 0 32px;overflow-x:auto}
+.tab table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+.tab th{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0}
+.tab td{vertical-align:top;border-bottom:1px solid var(--rule);padding:14px 18px 14px 0}
+.tab td:first-child{width:34%}
+.tab small.int{display:block;margin-top:4px}
+@media(max-width:767px){
+ .tab table,.tab tbody,.tab tr,.tab td{display:block;width:100%}
+ .tab thead{display:none}
+ .tab tr{border-bottom:1px solid var(--ink);padding:14px 0}
+ .tab td{border:0;padding:3px 0}
+ .tab td:first-child{width:100%;font-weight:500}
+}
+.fiche .pied{margin-top:48px;border-top:1px solid var(--rule);padding-top:20px;max-width:46em}
+hr.fin{border:0;margin:0}
+.en-wait .rev{margin-bottom:18px}
+</style></head><body>
+<header class="top"><div class="wrap">
+<a class="name" href="../index.html" data-int="../index.html">Rolland Mélet<span class="cur">_</span></a>
+<nav aria-label="Navigation"><a href="../index.html" data-int="../index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a><a href="../methode.html" data-int="../methode.html"><span lang="fr">Méthode IA</span><span lang="en">AI method</span></a><a href="../veille.html" data-int="../veille.html"><span lang="fr">Veille</span><span lang="en">Watch</span></a><a href="index.html" data-int="index.html" aria-current=page><span lang="fr">Analyses</span><span lang="en">Analysis</span></a><a href="#contact">Contact</a></nav>
+<div class="langs" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+</div></header>
+<!-- GABARIT : copier sous analyses/AAAA-MM-slug.html, remplacer TITRE, CHAPEAU, AAAA-MM-slug, SUPPRIMER la ligne robots noindex, puis ajouter une carte dans analyses/index.html. Voir AGENTS.md. -->
+<main><article class="fiche"><div class="wrap"><div class="col">
+<div lang="fr">
+<p class="label">Fiche de lecture · Veille DPP CPR</p>
+<h1>TITRE</h1>
+<p class="lead">CHAPEAU</p>
+<p class="intro">Public visé en une ou deux phrases. Développer chaque sigle à sa première mention.</p>
+<p class="by">Rolland Mélet, RoRworld · DATE · Version française</p>
+<!-- VISUEL entete --><!-- chemin prévu : assets/analyses/AAAA-MM-slug/entete.svg, et entete-og.png pour Open Graph -->
+<h2 id="section-1">Section 1</h2>
+<p>Texte.</p>
+</div>
+<div lang="en" class="en-wait">
+<p class="label">Reading note · DPP CPR watch</p>
+<h1>TITLE</h1>
+<p class="rev">Available in French only for now</p>
+<p class="lead">This analysis is not translated yet. Switch to FR to read it.</p>
+</div>
+</div></div></article></main>
+<footer id="contact"><div class="wrap">
+<img class="logo" src="../assets/logo-sombre.svg" alt="[ЯoR]world_" width="190" height="55">
+<p class="c">Contact : <a href="mailto:rolland.melet@rorworld.eu">rolland.melet@rorworld.eu</a></p>
+RoRworld SARL au capital de 128 100 € · RCS Draguignan 801 138 025 · TVA FR 79 801138025<br>
+<span lang="fr">Siège : 201 chemin de Cambeferris, 83780 Flayosc · Directeur de la publication : Rolland Mélet<br>Hébergement : GitHub Pages, GitHub Inc. · Aucun cookie, aucune mesure d'audience</span><span lang="en">Registered office: 201 chemin de Cambeferris, 83780 Flayosc, France · Publisher: Rolland Mélet<br>Hosting: GitHub Pages, GitHub Inc. · No cookies, no analytics</span>
+
+</div></footer>
+<script>
+(function(){
+ var d=document.documentElement;
+ var titres={"fr":"TITRE, Rolland Mélet, RoRworld","en":"TITLE, Rolland Mélet, RoRworld"};
+ function lier(l){
+  document.querySelectorAll('a[data-int]').forEach(function(a){
+   var u=a.getAttribute('data-int');var h=u.indexOf('#');
+   a.href=d.dataset.choix?(h<0?u+'?lang='+l:u.slice(0,h)+'?lang='+l+u.slice(h)):u;});
+ }
+ function poser(l){
+  d.dataset.lang=l;d.lang=l;document.title=titres[l];
+  document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l?'true':'false')});
+  lier(l);
+ }
+ document.querySelectorAll('.langs button').forEach(function(b){
+  b.addEventListener('click',function(){
+   d.dataset.choix='1';poser(b.dataset.set);
+   try{var u=new URL(location.href);u.searchParams.set('lang',b.dataset.set);history.replaceState(null,'',u)}catch(e){}
+  });
+ });
+ poser(d.dataset.lang);
+})();
+</script>
+</body></html>

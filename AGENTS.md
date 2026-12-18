@@ -29,3 +29,12 @@ git push origin main   # déploiement (GitHub Pages, branche main)
 - Page sans cookie ni mesure d'audience : ne pas ajouter de traceur ni de script tiers (la mention légale du pied de page l'affirme).
 - Les mentions légales du pied de page (capital, RCS, TVA, siège, hébergement) sont à modifier avec soin, elles ont valeur légale.
 - `signature.png` est l'image de signature mail : fond blanc, 1200 px.
+
+## Ajouter une analyse
+
+1. Copier `analyses/_gabarit.html` vers `analyses/AAAA-MM-slug.html`. Remplacer TITRE, CHAPEAU et AAAA-MM-slug. Retirer la ligne `robots noindex` du gabarit.
+2. Mettre les visuels dans `assets/analyses/AAAA-MM-slug/` (SVG, et `entete-og.png` pour Open Graph). Chemins relatifs avec `../` dans la page.
+3. Ajouter une carte (date, titre, chapeau, public, temps de lecture) en tête de `analyses/index.html`, et mettre à jour le bloc « Dernière analyse » de `index.html`.
+4. Les pages analyses suivent la charte noir #110E08, très clair #F2F2F2, fluo #39FF14, DM Mono. Les autres pages gardent la leur.
+5. Une analyse non traduite porte la mention « Available in French only for now », sans hreflang EN.
+6. Ne jamais publier d'aperçu, de capture ni de PDF de travail : le dépôt est public.
