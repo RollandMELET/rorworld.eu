@@ -5,3 +5,4 @@
 ## Analyses
 
 - [Publier un DPP vérifiable sans livrer ses secrets](https://rorworld.eu/analyses/2026-12-dpp-verifiable.md) : fiche de lecture sur l'accès du registre du DPP aux données restreintes et aux secrets d'affaires (version Markdown intégrale, sources EUR-Lex).
+- [A verifiable DPP without giving up trade secrets](https://rorworld.eu/analyses/2026-12-dpp-verifiable.en.md): reading note on how the DPP (digital product passport) registry accesses restricted data and trade secrets (English, full Markdown version, EUR-Lex sources).
