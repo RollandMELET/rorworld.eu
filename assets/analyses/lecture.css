@@ -96,10 +96,11 @@ figure.schema{margin:28px auto 32px;max-width:360px}
 figure.schema svg{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
 /* v2 : parties d'une figure découpée (3a, 3b…), placées dans une carte ou un point de liste */
 @media(max-width:1199px){.cases>figure.schema{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}}
-li>figure.schema{margin:8px 0 16px}
+@media(max-width:1199px){li>figure.schema{margin:8px 0 16px}}
 /* grand écran : schémas en marge, à côté du texte qu'ils illustrent */
 @media(min-width:1200px){
  figure.schema{float:right;clear:right;width:var(--marge);max-width:none;margin:6px calc(-1 * (var(--marge) + var(--gout))) 28px 0}
+ li>figure.schema{margin:6px calc(-1 * (var(--marge) + var(--gout))) 28px 0}
  figure.schema svg{max-width:none}
  figure.entete{margin-right:calc(-1 * (var(--marge) + var(--gout)))}
  figure.entete svg{max-width:880px}
