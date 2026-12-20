@@ -1,0 +1,128 @@
+/* ===== Gabarit « colonne de lecture » (maquette M-3159, schémas v2 M-3161) =====
+   Codes des articles scientifiques et juridiques : bloc titre, résumé, sommaire,
+   sections numérotées, figures numérotées et légendées, références lisibles.
+   Colonne 38rem (≈ 65 caractères en Literata 18 px). Fluo réservé : « En une phrase »,
+   bouton de langue, sceau des schémas. */
+:root{--col:38rem;--marge:22.5rem;--gout:3.5rem;--body:18px}
+html{scroll-padding-top:72px}
+body{font-size:var(--body)}
+/* en-tête mince ; collant seulement sur grand écran */
+.top{position:static}
+.top .wrap{min-height:0;gap:6px 16px;padding-top:8px;padding-bottom:8px}
+.name{font-size:14px}
+nav{gap:18px;font-size:11.5px}
+nav a{padding:2px 0}
+.langs{font-size:12px}
+.langs button{padding:4px 10px}
+.langs button[data-set="en"]{color:var(--neon)}
+.langs button[data-set="en"][aria-pressed="true"]{color:var(--night)}
+@media(min-width:1024px){
+ .top{position:sticky;top:env(safe-area-inset-top,0px)}
+ .top .wrap{min-height:48px;padding-top:6px;padding-bottom:6px;flex-wrap:nowrap}
+}
+@media(max-width:767px){
+ :root{--body:17px}
+ html{scroll-padding-top:16px}
+ nav{gap:14px;font-size:11px;letter-spacing:.08em}
+}
+/* colonne */
+.fiche{padding:40px 0 88px}
+.fiche .col{max-width:var(--col)}
+.fiche .col>p,.fiche .col>ul,.fiche .col>details,.fiche .col>h2,.fiche .col>h3{max-width:none}
+.fiche .col p,.fiche .col li{font:400 var(--body)/1.68 var(--serif);color:var(--ink)}
+.fiche .col li{margin-bottom:8px}
+.fiche .col strong{font-family:var(--sans);font-weight:600;font-size:.94em}
+@media(min-width:1200px){.fiche .wrap{max-width:calc(var(--col) + var(--gout) + var(--marge) + 64px);margin-left:max(32px,calc(50vw - 560px))}}
+/* bloc titre */
+.fiche .col p.label{font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink)}
+.fiche .label{font-size:12px;margin:0 0 14px}
+.fiche h1{font:600 clamp(30px,4.4vw,46px)/1.1 var(--sans);letter-spacing:-.02em;max-width:17em;margin:0 0 18px}
+.fiche .col .lead{font:italic 400 clamp(19px,1.9vw,22px)/1.45 var(--serif);color:var(--ink);margin:0 0 14px}
+.fiche .col .intro{font:400 16.5px/1.6 var(--serif);color:var(--ink-soft);margin:0 0 18px}
+.fiche .col .by{font:500 12.5px/1.5 var(--mono);letter-spacing:.04em;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 0;margin:0 0 28px}
+/* résumé : « En une phrase » */
+.enc{max-width:none;margin:28px 0}
+.fiche .col .enc.resume{margin:0 0 12px;padding:22px 24px;border-left:5px solid var(--neon)}
+.fiche .col .enc.resume p{font:400 clamp(17px,1.6vw,19px)/1.6 var(--sans);color:var(--on-night)}
+.fiche .col .enc.resume strong{font-size:1em;color:var(--neon)}
+.fiche .col p.sm.agents{font-style:normal;font:500 12.5px/1.5 var(--mono);letter-spacing:.03em;margin:0 0 28px}
+.fiche .col p.agents a{color:var(--green-ink)}
+/* sommaire (remet à zéro le style du menu d'en-tête) */
+nav.sommaire{display:block;margin-left:0;font:inherit;letter-spacing:0;text-transform:none;flex-wrap:nowrap;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 10px;margin:0 0 36px}
+.fiche .col .som-t{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.sommaire ul{list-style:none;margin:0;padding:0}
+.fiche .col .sommaire li{font:600 15.5px/1.4 var(--sans);margin:0;padding:5px 0}
+.fiche .col .sommaire li li{font:400 14.5px/1.4 var(--sans);padding:3px 0 3px 1.4em}
+nav.sommaire a{text-decoration:none;color:var(--ink);padding:0}
+.sommaire a:hover,.sommaire a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.sommaire ul ul{margin:2px 0 4px}
+/* titres hiérarchisés */
+.fiche h2{font:600 clamp(23px,2.4vw,28px)/1.2 var(--sans);letter-spacing:-.01em;margin:64px 0 18px;padding-top:18px;border-top:2px solid var(--ink);max-width:none}
+.fiche h2.annexe{margin-top:80px}
+.fiche h3{font:600 19px/1.3 var(--sans);margin:40px 0 12px;max-width:none}
+/* légende des sources, notes */
+.fiche .col p.sm{font:italic 400 15px/1.55 var(--sans);color:var(--ink-soft)}
+.fiche .col p.sm strong{font-style:normal}
+.fiche .col ul.legende li{font:400 15px/1.5 var(--sans);padding:8px 0}
+/* cartes : rangées étiquetées, sans titre de section */
+.cases{display:block;margin:24px 0 32px;border-top:1px solid var(--ink)}
+.case-i,.case-i.alerte{display:grid;grid-template-columns:8.5rem minmax(0,1fr);column-gap:18px;background:none;border:0;border-bottom:1px solid var(--rule);padding:14px 0 6px}
+.case-i>*{grid-column:2}
+.case-i .cl{grid-column:1;grid-row:1 / span 6;font-size:11.5px;margin:3px 0 0;color:var(--ink-soft)}
+.case-i.alerte{border-left:3px solid var(--flag);padding-left:12px;margin-left:-15px}
+.case-i.alerte .cl{color:var(--flag)}
+.fiche .col .case-i .ct{font:600 16.5px/1.35 var(--sans);margin:0 0 4px}
+.fiche .col .case-i p{font:400 16.5px/1.6 var(--serif);margin:0 0 8px}
+.fiche .col .case-i p.sm{font:italic 400 14.5px/1.5 var(--sans)}
+.fiche .col .case-i p.sm small{font:inherit}
+@media(max-width:599px){
+ .case-i,.case-i.alerte{display:block;padding:12px 0 4px}
+ .case-i.alerte{margin-left:0;padding-left:12px}
+ .case-i .cl{margin:0 0 2px}
+}
+/* encadrés */
+.fiche .col .enc.attention p,.fiche .col .enc.conclusion p{font:400 17px/1.6 var(--sans)}
+.fiche .col .enc.conclusion p{font-weight:600}
+.enc.conclusion{background:transparent;border:1px solid var(--green-ink);border-left:6px solid var(--green-ink);padding:20px 22px}
+.enc.attention{padding:14px 18px}
+/* figures numérotées */
+.fig-n{font:600 12.5px var(--mono);letter-spacing:.04em;color:var(--ink);margin-right:4px}
+figure.citation figcaption,figure.schema figcaption,figure.entete figcaption{font:400 14px/1.5 var(--sans);letter-spacing:0;color:var(--ink-soft);margin-top:10px}
+figure.entete{margin:0 0 28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0 12px}
+figure.entete svg{display:block;width:100%;height:auto}
+figure.citation blockquote p{font:italic 400 clamp(17px,1.8vw,19px)/1.55 var(--serif)}
+figure.citation .trad{font-size:16px}
+figure.schema{margin:28px auto 32px;max-width:360px}
+figure.schema svg{display:block;width:100%;max-width:100%;height:auto;margin:0 auto}
+/* v2 : parties d'une figure découpée (3a, 3b…), placées dans une carte ou un point de liste */
+@media(max-width:1199px){.cases>figure.schema{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}}
+li>figure.schema{margin:8px 0 16px}
+/* grand écran : schémas en marge, à côté du texte qu'ils illustrent */
+@media(min-width:1200px){
+ figure.schema{float:right;clear:right;width:var(--marge);max-width:none;margin:6px calc(-1 * (var(--marge) + var(--gout))) 28px 0}
+ figure.schema svg{max-width:none}
+ figure.entete{margin-right:calc(-1 * (var(--marge) + var(--gout)))}
+ figure.entete svg{max-width:880px}
+ .fiche .col .pied,hr.fin{clear:both}
+ .fiche h2{clear:right}
+}
+/* tableaux de l'annexe */
+.tab table{font:400 15px/1.5 var(--sans)}
+.fiche .col .tab td{font-size:15px}
+.fiche .pied{max-width:none}
+/* priorités : les styles utilitaires passent avant le corps en Literata */
+.fiche .col .case-i p.cl{font:500 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:3px 0 0}
+.fiche .col .case-i.alerte p.cl{color:var(--flag)}
+.fiche .col figure.citation p.src{font:500 12.5px/1.5 var(--mono);letter-spacing:.03em;color:var(--ink-soft)}
+.fiche .col figure.citation p.trad{font:400 16px/1.6 var(--serif)}
+@media(max-width:599px){.fiche .col .case-i p.cl{margin:0 0 2px}}
+/* schéma d'ouverture : version en hauteur sur écran étroit */
+figure.entete .e-tel{display:none}
+@media(max-width:899px){figure.entete .e-large{display:none}figure.entete .e-tel{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}}
+/* v2 : sur ordinateur, le texte attend la fin du schéma précédent, pour que chaque schéma
+   reste en face du passage qu'il explique ; sur téléphone, le schéma d'une liste prend toute la largeur */
+.clr-fig{display:none}
+@media(min-width:1200px){.clr-fig{display:block;clear:right;height:0}}
+@media(max-width:1199px){li>figure.schema{float:left;margin:8px 0 16px -1.2em;width:calc(100% + 1.2em);max-width:none}li>figure.schema svg{max-width:360px}li>figure.schema figcaption{max-width:360px;margin-left:auto;margin-right:auto}}
+/* M-3163 : diapositive de la figure 2 ouvrable en grand */
+a.diapo-lien{display:block;cursor:zoom-in}

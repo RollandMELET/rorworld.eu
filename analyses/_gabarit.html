@@ -28,7 +28,7 @@
 *{box-sizing:border-box}strong,b,th{font-weight:600}html,body{margin:0}
 html{scroll-padding-top:84px}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-:root[data-lang="fr"] [lang="en"],:root[data-lang="en"] [lang="fr"]{display:none!important}
+:root[data-lang="fr"] [lang="en"]:not([data-toujours]),:root[data-lang="en"] [lang="fr"]{display:none!important}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 @media(min-width:768px){.wrap{padding:0 32px}}
@@ -65,8 +65,6 @@ section.s{padding:112px 0}
 .rev{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flag);border:1px dashed var(--flag);padding:3px 8px;margin:0 0 18px}
 .night .rev{color:#D9774F;border-color:#D9774F}
 .flash .rev{color:var(--night);border-color:var(--night)}
-.todo{font:500 12px/1.55 var(--mono);letter-spacing:.04em;color:var(--ink-soft);border:1px dashed var(--rule);padding:14px 16px;max-width:40em;margin:24px 0 0}
-.flash .todo{color:var(--night);border-color:rgba(17,14,8,.45)}
 footer{background:var(--night);color:var(--on-night-soft);padding:72px 0 56px;font-size:13px;line-height:1.7}
 footer .logo{width:190px;height:auto;display:block;margin-bottom:24px}
 footer .c{font:500 15px var(--mono);color:var(--on-night);margin:0 0 28px}
@@ -128,11 +126,18 @@ details.rep[open] summary{border-bottom:1px solid var(--rule)}
 details.rep summary:focus-visible{outline:2px solid var(--night);outline-offset:-4px}
 details.rep p{padding:0 20px;font-size:16px;margin:14px 0}
 details.rep p:last-child{margin-bottom:0;padding-bottom:18px}
-/* citation à compléter */
-.todo-box{border:1px dashed var(--flag);padding:20px 22px;margin:28px 0;max-width:46em;background:#FBF3EF}
-.todo-box blockquote{margin:0 0 12px;border-left:4px solid var(--flag);padding:4px 0 4px 18px;font:italic 400 clamp(18px,2vw,22px)/1.5 var(--serif)}
-.todo-box blockquote p{margin:0}
-.slide-slot{border:1px dashed var(--ink-soft);aspect-ratio:16/9;max-width:520px;display:grid;place-items:center;text-align:center;font:500 12px var(--mono);letter-spacing:.06em;color:var(--ink-soft);padding:12px;background:#fff}
+/* citation, schémas, en-tête */
+figure.citation{margin:28px 0;max-width:46em}
+figure.citation blockquote{margin:0 0 12px;border-left:4px solid var(--green-ink);padding:4px 0 4px 18px;font:italic 400 clamp(18px,2vw,22px)/1.5 var(--serif)}
+figure.citation blockquote p{margin:0}
+figure.citation .trad{margin:0 0 10px;padding-left:22px;font-size:16px;line-height:1.55}
+figure.citation .src{margin:0 0 18px;padding-left:22px;font:500 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--ink-soft)}
+figure.citation img.diapo{display:block;width:100%;max-width:421px;height:auto;border:1px solid var(--rule)}
+figure.citation figcaption,figure.schema figcaption,figure.entete figcaption{font:500 12px/1.5 var(--mono);letter-spacing:.03em;color:var(--ink-soft);margin-top:8px;max-width:46em}
+figure.schema{margin:24px 0 32px}
+figure.schema svg{width:100%;height:auto;max-width:520px;display:block}
+figure.entete{margin:20px 0 28px}
+figure.entete img{width:100%;height:auto;display:block}
 /* tableaux */
 .tab{margin:24px 0 32px;overflow-x:auto}
 .tab table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
@@ -149,14 +154,14 @@ details.rep p:last-child{margin-bottom:0;padding-bottom:18px}
 }
 .fiche .pied{margin-top:48px;border-top:1px solid var(--rule);padding-top:20px;max-width:46em}
 hr.fin{border:0;margin:0}
-.en-wait .rev{margin-bottom:18px}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="../assets/analyses/lecture.css"></head><body>
 <header class="top"><div class="wrap">
 <a class="name" href="../index.html" data-int="../index.html">Rolland Mélet<span class="cur">_</span></a>
 <nav aria-label="Navigation"><a href="../index.html" data-int="../index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a><a href="../methode.html" data-int="../methode.html"><span lang="fr">Méthode IA</span><span lang="en">AI method</span></a><a href="../veille.html" data-int="../veille.html"><span lang="fr">Veille</span><span lang="en">Watch</span></a><a href="index.html" data-int="index.html" aria-current=page><span lang="fr">Analyses</span><span lang="en">Analysis</span></a><a href="#contact">Contact</a></nav>
 <div class="langs" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="false">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
 </div></header>
-<!-- GABARIT : copier sous analyses/AAAA-MM-slug.html, remplacer TITRE, CHAPEAU, AAAA-MM-slug, puis ajouter une carte dans analyses/index.html. Voir AGENTS.md. -->
+<!-- GABARIT : copier sous analyses/AAAA-MM-slug.html, remplacer TITRE, CHAPEAU, AAAA-MM-slug, puis ajouter une carte dans analyses/index.html. Voir AGENTS.md. La mise en page (colonne de lecture, sommaire, figures numérotées) vient de ../assets/analyses/lecture.css : ne pas la recopier dans la page. -->
 <main><article class="fiche"><div class="wrap"><div class="col">
 <div lang="fr">
 <p class="label">Fiche de lecture · Veille DPP CPR</p>
@@ -164,9 +169,31 @@ hr.fin{border:0;margin:0}
 <p class="lead">CHAPEAU</p>
 <p class="intro">Public visé en une ou deux phrases. Développer chaque sigle à sa première mention.</p>
 <p class="by">Rolland Mélet, RoRworld · DATE · Version française</p>
-<!-- VISUEL entete --><!-- chemin prévu : assets/analyses/AAAA-MM-slug/entete.svg, et entete-og.png pour Open Graph -->
+<!-- ORDRE FIXE de l'ouverture (ne pas le changer) : signature, « En une phrase », lien agents IA, sommaire, schéma d'ouverture. Les figures n'ont pas de titre dans l'image : le titre est le h1. -->
+<aside class="enc resume"><p><strong>En une phrase.</strong> L'essentiel de l'article, en deux ou trois phrases : la question, la réponse, ce qui reste ouvert.</p></aside>
+<p class="sm agents"><a href="AAAA-MM-slug.md" type="text/markdown">Version texte pour agents IA (Markdown)</a></p>
+<!-- SOMMAIRE : un lien par h2, une sous-liste par h3. Chaque h2 et h3 porte un id en ASCII. -->
+<nav class="sommaire" aria-labelledby="som-fr" data-ajout><p class="som-t" id="som-fr">Sommaire</p><ul><li><a href="#section-1">Section 1</a><ul><li><a href="#section-1-1">1.1 Sous-section</a></li></ul></li><li><a href="#annexe">Annexe : les textes de référence</a></li></ul></nav>
+<!-- SCHÉMA D'OUVERTURE : sans titre ni signature dans l'image. e-large (grand écran, 1200 x 390) et e-tel (écran étroit, disposé en hauteur, texte de 14 px au moins à 358 px de large). Le texte de l'image reste lisible : pas de corps sous 14 px à 390 px. -->
+<figure class="entete"><div class="e-img" role="img" aria-label="Description du schéma d'ouverture, en une ou deux phrases."><svg class="e-large" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" aria-hidden="true"><rect width="1200" height="390" fill="#F2F2F2"/></svg><svg class="e-tel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 712" width="600" height="712" aria-hidden="true"><rect width="600" height="712" fill="#F2F2F2"/></svg></div><figcaption><span class="fig-n" data-ajout>Figure 1.</span> Légende du schéma d'ouverture.</figcaption></figure>
 <h2 id="section-1">Section 1</h2>
 <p>Texte.</p>
+<h3 id="section-1-1">1.1 Sous-section</h3>
+<!-- SCHÉMA DE SECTION : un schéma haut se coupe en parties de 700 px de haut au plus à 390 px (3a, 3b…). Chaque partie est un figure.schema numéroté, posé devant le passage qu'il illustre, précédé de <div class="clr-fig" aria-hidden="true"></div>. La légende d'origine va sur une seule partie ; les autres portent une légende courte (span.fig-court) tirée des titres du schéma. Sur grand écran, les schémas passent dans la marge à droite du texte. -->
+<div class="clr-fig" aria-hidden="true"></div><figure class="schema" data-part="2a"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-labelledby="schema-a-t schema-a-d"><title id="schema-a-t">Titre du schéma</title><desc id="schema-a-d">Description complète du schéma, lue par les lecteurs d'écran.</desc><rect width="360" height="300" fill="#F2F2F2"/></svg><figcaption><span class="fig-n" data-ajout>Figure 2a.</span> Légende d'origine du schéma.</figcaption></figure>
+<p>Texte que le schéma illustre.</p>
+<!-- CARTES : une rangée par étape. Étiquette en p.cl (hors titre), titre en p.ct, jamais de h3 dans une carte. Variante alerte : class="case-i alerte". -->
+<div class="cases" style="--n:2"><div class="case-i neutre"><p class="cl">Temps 1</p><p class="ct">Titre</p><p>Texte de la carte.</p></div><div class="case-i alerte"><p class="cl">Temps 2</p><p class="ct">Titre</p><p>Texte de la carte.</p></div></div>
+<!-- CITATION : texte original en langue d'origine (data-toujours, visible dans les deux langues), traduction, source ; la diapositive s'ouvre en grand par un simple lien vers l'image (même onglet, retour arrière pour revenir), sans script. -->
+<figure class="citation">
+<blockquote lang="en" data-toujours><p>« Citation dans la langue d'origine. »</p></blockquote>
+<p class="trad">« Traduction. »</p>
+<p class="src">Nom, fonction, événement, date.</p>
+<a class="diapo-lien" href="../assets/analyses/AAAA-MM-slug/diapo-01.png"><img class="diapo" src="../assets/analyses/AAAA-MM-slug/diapo-01.png" width="842" height="472" alt="Description de la diapositive."></a>
+<figcaption><span class="fig-n" data-ajout>Figure 3.</span> Légende de la diapositive.</figcaption>
+</figure>
+<h2 id="annexe" class="annexe">Annexe : les textes de référence</h2>
+<div class="tab"><table><thead><tr><th>Article</th><th>Ce qu'il dit</th></tr></thead><tbody><tr><td data-l="Article"><span class="src-reg"><a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener">Référence</a></span></td><td data-l="Ce qu'il dit">Contenu.</td></tr></tbody></table></div>
 </div>
 <div lang="en" class="en-wait">
 <p class="label">Reading note · DPP CPR watch</p>

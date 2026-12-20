@@ -33,6 +33,7 @@ git push origin main   # déploiement (GitHub Pages, branche main)
 ## Ajouter une analyse
 
 1. Copier `analyses/_gabarit.html` vers `analyses/AAAA-MM-slug.html`. Remplacer TITRE, CHAPEAU et AAAA-MM-slug.
+1bis. La mise en page des analyses (colonne de lecture, sommaire, figures numérotées) vit dans `assets/analyses/lecture.css`, liée par le gabarit : ne pas la recopier dans la page.
 2. Mettre les visuels dans `assets/analyses/AAAA-MM-slug/` (SVG, et `entete-og.png` pour Open Graph). Chemins relatifs avec `../` dans la page.
 3. Ajouter une carte (date, titre, chapeau, public, temps de lecture) en tête de `analyses/index.html`, et mettre à jour le bloc « Dernière analyse » de `index.html`.
 4. Les pages analyses suivent la charte noir #110E08, très clair #F2F2F2, fluo #39FF14, polices du site (IBM Plex Sans, Literata, IBM Plex Mono). Les autres pages gardent la leur.
