@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rorworld.eu/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://rorworld.eu/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://rorworld.eu/methode.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://rorworld.eu/veille.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://rorworld.eu/analyses/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://rorworld.eu/analyses/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://rorworld.eu/analyses/2026-12-dpp-verifiable.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://rorworld.eu/analyses/2026-12-nouvelle-version-dpp.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://rorworld.eu/analyses/2026-12-nouvelle-version-dpp-tableau.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

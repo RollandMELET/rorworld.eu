@@ -4,5 +4,9 @@
 
 ## Analyses
 
+- [Quand faut-il créer une nouvelle version de son DPP ?](https://rorworld.eu/analyses/2026-12-nouvelle-version-dpp.md) : fiche de lecture sur les changements d'un produit de construction et leur effet sur son DPP (passeport numérique de produit) : mise à jour, nouvelle version, nouveau DPP ou nouveau produit-type (version Markdown intégrale, sources EUR-Lex).
+- [When do you need a new version of your DPP?](https://rorworld.eu/analyses/2026-12-nouvelle-version-dpp.en.md): reading note on the changes to a construction product and their effect on its DPP (digital product passport): update, new version, new DPP or new product type (English, full Markdown version, EUR-Lex sources).
+- [Nouvelle version du DPP : les 63 événements relevés](https://rorworld.eu/analyses/2026-12-nouvelle-version-dpp-tableau.md) : tableau des 63 événements, avec leur effet sur le DPP et leur base juridique (version Markdown intégrale).
+- [New version of the DPP: the 63 events identified](https://rorworld.eu/analyses/2026-12-nouvelle-version-dpp-tableau.en.md): table of the 63 events, with their effect on the DPP and their legal basis (English, full Markdown version).
 - [Publier un DPP vérifiable sans livrer ses secrets](https://rorworld.eu/analyses/2026-12-dpp-verifiable.md) : fiche de lecture sur l'accès du registre du DPP (passeport numérique de produit) aux données restreintes et aux secrets d'affaires (version Markdown intégrale, sources EUR-Lex).
 - [A verifiable DPP without giving up trade secrets](https://rorworld.eu/analyses/2026-12-dpp-verifiable.en.md): reading note on how the DPP (digital product passport) registry accesses restricted data and trade secrets (English, full Markdown version, EUR-Lex sources).
